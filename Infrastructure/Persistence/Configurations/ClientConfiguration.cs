@@ -22,7 +22,29 @@ public class ClientConfiguration : IEntityTypeConfiguration<Client>
             .IsRequired()
             .HasMaxLength(200);
 
+        builder.Property(x => x.PhoneNumber)
+            .HasMaxLength(20);
+
+        builder.Property(x => x.CreatedAt)
+            .IsRequired();
+
         builder.HasIndex(x => x.Email)
             .IsUnique();
+
+        // Relationships
+        builder.HasMany(c => c.MembershipCards)
+            .WithOne(mc => mc.Client)
+            .HasForeignKey(mc => mc.ClientId)
+            .OnDelete(DeleteBehavior.Restrict);
+
+        builder.HasMany(c => c.Registrations)
+            .WithOne(r => r.Client)
+            .HasForeignKey(r => r.ClientId)
+            .OnDelete(DeleteBehavior.Restrict);
+
+        builder.HasMany(c => c.Transactions)
+            .WithOne(t => t.Client)
+            .HasForeignKey(t => t.ClientId)
+            .OnDelete(DeleteBehavior.Restrict);
     }
 }

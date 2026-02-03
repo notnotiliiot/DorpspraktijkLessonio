@@ -4,5 +4,7 @@ public record ClientDto(
     Guid Id,
     string FirstName,
     string LastName,
-    string Email
+    string Email,
+    string? PhoneNumber,
+    DateTime CreatedAt
 );

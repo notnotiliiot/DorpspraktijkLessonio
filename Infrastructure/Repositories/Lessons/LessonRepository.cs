@@ -21,8 +21,12 @@ public class LessonRepository : ILessonRepository
             .Select(l => new LessonDto(
                 l.Id,
                 l.Title,
+                l.Description,
                 l.StartTime,
+                l.EndTime,
+                l.PriceInCredits,
                 l.MaxParticipants,
+                l.Status,
                 l.TrainerId))
             .ToListAsync();
     }
@@ -34,8 +38,12 @@ public class LessonRepository : ILessonRepository
             .Select(l => new LessonDto(
                 l.Id,
                 l.Title,
+                l.Description,
                 l.StartTime,
+                l.EndTime,
+                l.PriceInCredits,
                 l.MaxParticipants,
+                l.Status,
                 l.TrainerId))
             .SingleOrDefaultAsync();
     }

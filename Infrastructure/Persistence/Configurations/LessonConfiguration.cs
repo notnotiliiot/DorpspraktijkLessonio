@@ -14,13 +14,36 @@ public class LessonConfiguration : IEntityTypeConfiguration<Lesson>
             .IsRequired()
             .HasMaxLength(200);
 
+        builder.Property(x => x.Description)
+            .HasMaxLength(2000);
+
         builder.Property(x => x.StartTime)
+            .IsRequired();
+
+        builder.Property(x => x.EndTime)
+            .IsRequired();
+
+        builder.Property(x => x.PriceInCredits)
             .IsRequired();
 
         builder.Property(x => x.MaxParticipants)
             .IsRequired();
 
+        builder.Property(x => x.Status)
+            .IsRequired();
+
         builder.Property(x => x.TrainerId)
             .IsRequired();
+
+        // Relationships
+        builder.HasOne(l => l.Trainer)
+            .WithMany(t => t.Lessons)
+            .HasForeignKey(l => l.TrainerId)
+            .OnDelete(DeleteBehavior.Restrict);
+
+        builder.HasMany(l => l.Registrations)
+            .WithOne(r => r.Lesson)
+            .HasForeignKey(r => r.LessonId)
+            .OnDelete(DeleteBehavior.Cascade);
     }
 }

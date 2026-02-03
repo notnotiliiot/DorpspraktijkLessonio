@@ -1,0 +1,14 @@
+{
+  "name": "webui",
+  "version": "1.0.0",
+  "description": "Blazor WebUI with Tailwind CSS and Flowbite",
+  "scripts": {
+    "css:build": "npx tailwindcss -i ./Styles/app.css -o ./wwwroot/css/app.css --minify"
+  },
+  "devDependencies": {
+    "tailwindcss": "^3.4.1"
+  },
+  "dependencies": {
+    "flowbite": "^2.2.1"
+  }
+}

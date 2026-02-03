@@ -6,6 +6,7 @@ using Application.Abstractions;
 using Application.Dtos;
 using Infrastructure.Persistence;
 using DorpspraktijkLessonio.Domain.Entities;
+using DorpspraktijkLessonio.Domain.Enums;
 
 public class LessonRegistrationRepository : ILessonRegistrationRepository
 {
@@ -31,7 +32,12 @@ public class LessonRegistrationRepository : ILessonRegistrationRepository
             Id = registration.Id,
             LessonId = registration.LessonId,
             ClientId = registration.ClientId,
-            RegisteredAt = registration.RegisteredAt
+            MembershipCardId = registration.MembershipCardId,
+            RegisteredAt = registration.RegisteredAt,
+            Status = registration.Status,
+            AttendanceConfirmedAt = registration.AttendanceConfirmedAt,
+            ConfirmedByTrainerId = registration.ConfirmedByTrainerId,
+            CreditsReserved = registration.CreditsReserved
         };
 
         _context.LessonRegistrations.Add(entity);

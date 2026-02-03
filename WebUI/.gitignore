@@ -1,0 +1,6 @@
+# Node modules
+node_modules/
+
+# Generated Tailwind CSS
+wwwroot/css/app.css
+wwwroot/css/app.css.map

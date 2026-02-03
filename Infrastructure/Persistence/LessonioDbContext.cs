@@ -18,6 +18,8 @@ public class LessonioDbContext : DbContext
     public DbSet<LessonRegistration> LessonRegistrations => Set<LessonRegistration>();
     public DbSet<Client> Clients => Set<Client>();
     public DbSet<MembershipCard> MembershipCards => Set<MembershipCard>();
+    public DbSet<Trainer> Trainers => Set<Trainer>();
+    public DbSet<CreditTransaction> CreditTransactions => Set<CreditTransaction>();
 
     protected override void OnModelCreating(ModelBuilder modelBuilder)
     {

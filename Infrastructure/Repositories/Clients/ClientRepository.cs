@@ -23,7 +23,9 @@ public class ClientRepository : IClientRepository
                 c.Id,
                 c.FirstName,
                 c.LastName,
-                c.Email))
+                c.Email,
+                c.PhoneNumber,
+                c.CreatedAt))
             .ToListAsync();
     }
 
@@ -35,7 +37,9 @@ public class ClientRepository : IClientRepository
                 c.Id,
                 c.FirstName,
                 c.LastName,
-                c.Email))
+                c.Email,
+                c.PhoneNumber,
+                c.CreatedAt))
             .SingleOrDefaultAsync();
     }
 
@@ -49,7 +53,9 @@ public class ClientRepository : IClientRepository
             Id = client.Id,
             FirstName = client.FirstName,
             LastName = client.LastName,
-            Email = client.Email
+            Email = client.Email,
+            PhoneNumber = client.PhoneNumber,
+            CreatedAt = client.CreatedAt
         });
 
         await _context.SaveChangesAsync();

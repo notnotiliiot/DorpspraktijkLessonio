@@ -13,7 +13,21 @@ public class LessonRegistrationConfiguration : IEntityTypeConfiguration<LessonRe
         builder.Property(x => x.RegisteredAt)
             .IsRequired();
 
-        builder.HasIndex(x => new { x.LessonId, x.ClientId })
-            .IsUnique();
+        builder.Property(x => x.Status)
+            .IsRequired();
+
+        builder.Property(x => x.CreditsReserved)
+            .IsRequired();
+
+        builder.Property(x => x.MembershipCardId)
+            .IsRequired();
+
+        builder.HasIndex(x => new { x.LessonId, x.ClientId });
+
+        // Relationships
+        builder.HasOne(lr => lr.MembershipCard)
+            .WithMany()
+            .HasForeignKey(lr => lr.MembershipCardId)
+            .OnDelete(DeleteBehavior.Restrict);
     }
 }

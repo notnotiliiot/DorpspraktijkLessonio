@@ -40,7 +40,9 @@ public class ClientService : IClientService
             Guid.NewGuid(),
             firstName.Trim(),
             lastName.Trim(),
-            email.Trim().ToLowerInvariant()
+            email.Trim().ToLowerInvariant(),
+            null, // PhoneNumber - optional
+            DateTime.UtcNow // CreatedAt
         );
 
         await _clientRepository.AddAsync(client);

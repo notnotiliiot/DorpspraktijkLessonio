@@ -1,6 +1,7 @@
 ﻿using Application.Abstractions;
 using Application.Dtos;
 using Application.Exceptions;
+using DorpspraktijkLessonio.Domain.Enums;
 
 namespace Application.Services.Lessons;
 
@@ -31,17 +32,27 @@ public class LessonService : ILessonService
         var lesson = await _lessonRepository.GetByIdAsync(lessonId)
                      ?? throw new NotFoundException("Lesson not found.");
 
+        if (lesson.Status != LessonStatus.Open)
+            throw new BusinessRuleException("Lesson is not open for registration.");
+
         var currentCount =
             await _registrationRepository.CountByLessonAsync(lessonId);
 
         if (currentCount >= lesson.MaxParticipants)
             throw new BusinessRuleException("Lesson is fully booked.");
 
+        // Note: This is a temporary implementation. In Phase 1.3, this will be replaced
+        // with proper credit transaction logic and membership card selection
         var registration = new LessonRegistrationDto(
             Guid.NewGuid(),
             lessonId,
             clientId,
-            DateTime.UtcNow
+            Guid.Empty, // Temporary - will be set properly in Phase 1.3
+            DateTime.UtcNow,
+            RegistrationStatus.Registered,
+            null,
+            null,
+            lesson.PriceInCredits
         );
 
         await _registrationRepository.AddAsync(registration);
