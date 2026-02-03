@@ -1,0 +1,18 @@
+namespace Application;
+
+using Microsoft.Extensions.DependencyInjection;
+using Application.Services.Clients;
+using Application.Services.Lessons;
+using Application.Services.MembershipCards;
+
+public static class DependencyInjection
+{
+    public static IServiceCollection AddApplication(this IServiceCollection services)
+    {
+        services.AddScoped<IClientService, ClientService>();
+        services.AddScoped<ILessonService, LessonService>();
+        services.AddScoped<IMembershipCardService, MembershipCardService>();
+
+        return services;
+    }
+}
