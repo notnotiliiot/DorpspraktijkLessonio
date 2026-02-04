@@ -43,4 +43,51 @@ public class LessonRegistrationRepository : ILessonRegistrationRepository
         _context.LessonRegistrations.Add(entity);
         await _context.SaveChangesAsync();
     }
+
+    public async Task<IReadOnlyCollection<LessonRegistrationDto>> GetByLessonIdAsync(Guid lessonId)
+    {
+        return await _context.LessonRegistrations
+            .Where(r => r.LessonId == lessonId)
+            .Select(r => new LessonRegistrationDto(
+                r.Id,
+                r.LessonId,
+                r.ClientId,
+                r.MembershipCardId,
+                r.RegisteredAt,
+                r.Status,
+                r.AttendanceConfirmedAt,
+                r.ConfirmedByTrainerId,
+                r.CreditsReserved
+            ))
+            .ToListAsync();
+    }
+
+    public async Task<LessonRegistrationDto?> GetByIdAsync(Guid registrationId)
+    {
+        var r = await _context.LessonRegistrations.FirstOrDefaultAsync(x => x.Id == registrationId);
+        if (r == null) return null;
+        return new LessonRegistrationDto(
+            r.Id,
+            r.LessonId,
+            r.ClientId,
+            r.MembershipCardId,
+            r.RegisteredAt,
+            r.Status,
+            r.AttendanceConfirmedAt,
+            r.ConfirmedByTrainerId,
+            r.CreditsReserved
+        );
+    }
+
+    public async Task UpdateAsync(LessonRegistrationDto registration)
+    {
+        var entity = await _context.LessonRegistrations.FirstOrDefaultAsync(x => x.Id == registration.Id);
+        if (entity == null) return;
+        entity.Status = registration.Status;
+        entity.AttendanceConfirmedAt = registration.AttendanceConfirmedAt;
+        entity.ConfirmedByTrainerId = registration.ConfirmedByTrainerId;
+        entity.CreditsReserved = registration.CreditsReserved;
+        // update other fields if needed
+        await _context.SaveChangesAsync();
+    }
 }
