@@ -22,6 +22,9 @@ public static class DependencyInjection
         services.AddScoped<IClientRepository, ClientRepository>();
         services.AddScoped<IMembershipCardRepository, MembershipCardRepository>();
 
+        // Register Mollie payment service
+        services.AddScoped<Infrastructure.Payments.IPaymentService, Infrastructure.Payments.MolliePaymentService>();
+
         return services;
     }
 }
