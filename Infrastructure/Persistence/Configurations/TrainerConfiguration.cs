@@ -8,6 +8,8 @@ public class TrainerConfiguration : IEntityTypeConfiguration<Trainer>
 {
     public void Configure(EntityTypeBuilder<Trainer> builder)
     {
+        builder.ToTable("Trainer");
+
         builder.HasKey(x => x.Id);
 
         builder.Property(x => x.FirstName)

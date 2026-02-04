@@ -8,6 +8,8 @@ public class CreditTransactionConfiguration : IEntityTypeConfiguration<CreditTra
 {
     public void Configure(EntityTypeBuilder<CreditTransaction> builder)
     {
+        builder.ToTable("CreditTransaction");
+
         builder.HasKey(x => x.Id);
 
         builder.Property(x => x.Amount)

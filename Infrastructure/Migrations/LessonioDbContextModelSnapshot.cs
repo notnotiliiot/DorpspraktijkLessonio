@@ -55,7 +55,7 @@ namespace Infrastructure.Migrations
                     b.HasIndex("Email")
                         .IsUnique();
 
-                    b.ToTable("Clients");
+                    b.ToTable("Client", (string)null);
                 });
 
             modelBuilder.Entity("DorpspraktijkLessonio.Domain.Entities.CreditTransaction", b =>
@@ -96,7 +96,7 @@ namespace Infrastructure.Migrations
 
                     b.HasIndex("RelatedLessonRegistrationId");
 
-                    b.ToTable("CreditTransactions");
+                    b.ToTable("CreditTransaction", (string)null);
                 });
 
             modelBuilder.Entity("DorpspraktijkLessonio.Domain.Entities.Lesson", b =>
@@ -136,7 +136,7 @@ namespace Infrastructure.Migrations
 
                     b.HasIndex("TrainerId");
 
-                    b.ToTable("Lessons");
+                    b.ToTable("Lesson", (string)null);
                 });
 
             modelBuilder.Entity("DorpspraktijkLessonio.Domain.Entities.LessonRegistration", b =>
@@ -177,7 +177,7 @@ namespace Infrastructure.Migrations
 
                     b.HasIndex("LessonId", "ClientId");
 
-                    b.ToTable("LessonRegistrations");
+                    b.ToTable("LessonRegistration", (string)null);
                 });
 
             modelBuilder.Entity("DorpspraktijkLessonio.Domain.Entities.MembershipCard", b =>
@@ -210,7 +210,7 @@ namespace Infrastructure.Migrations
 
                     b.HasIndex("ClientId");
 
-                    b.ToTable("MembershipCards");
+                    b.ToTable("MembershipCard", (string)null);
                 });
 
             modelBuilder.Entity("DorpspraktijkLessonio.Domain.Entities.Trainer", b =>
@@ -243,7 +243,7 @@ namespace Infrastructure.Migrations
                     b.HasIndex("Email")
                         .IsUnique();
 
-                    b.ToTable("Trainers");
+                    b.ToTable("Trainer", (string)null);
                 });
 
             modelBuilder.Entity("DorpspraktijkLessonio.Domain.Entities.CreditTransaction", b =>

@@ -8,7 +8,7 @@ using Microsoft.AspNetCore.Identity.EntityFrameworkCore;
 using Microsoft.EntityFrameworkCore;
 using DorpspraktijkLessonio.Domain.Entities;
 
-public class LessonioDbContext : IdentityDbContext<ApplicationUser>
+public class LessonioDbContext : DbContext
 {
     public LessonioDbContext(DbContextOptions<LessonioDbContext> options)
         : base(options) { }
