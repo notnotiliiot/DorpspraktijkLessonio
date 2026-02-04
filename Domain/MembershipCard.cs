@@ -1,7 +1,10 @@
-﻿namespace DorpspraktijkLessonio.Domain.Entities;
+﻿using System.ComponentModel.DataAnnotations;
+
+namespace DorpspraktijkLessonio.Domain.Entities;
 
 public class MembershipCard
 {
+    [Key]
     public Guid Id { get; set; }
     public Guid ClientId { get; set; }
     public Client Client { get; set; } = null!;

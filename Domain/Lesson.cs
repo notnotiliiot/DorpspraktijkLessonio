@@ -1,9 +1,11 @@
 ﻿using DorpspraktijkLessonio.Domain.Enums;
+using System.ComponentModel.DataAnnotations;
 
 namespace DorpspraktijkLessonio.Domain.Entities;
 
 public class Lesson
 {
+    [Key]
     public Guid Id { get; set; }
     public string Title { get; set; } = null!;
     public string? Description { get; set; }

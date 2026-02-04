@@ -1,18 +1,17 @@
-﻿
-using DorpspraktijkLessonio.Domain;
-using DorpspraktijkLessonio.Domain.Entities;
-
+﻿using DorpspraktijkLessonio.Domain.Entities;
 namespace Infrastructure.Persistence;
 
 
-using Microsoft.EntityFrameworkCore;
 
-public class LessonioDbContext : DbContext
+
+using Microsoft.AspNetCore.Identity.EntityFrameworkCore;
+using Microsoft.EntityFrameworkCore;
+using DorpspraktijkLessonio.Domain.Entities;
+
+public class LessonioDbContext : IdentityDbContext<ApplicationUser>
 {
     public LessonioDbContext(DbContextOptions<LessonioDbContext> options)
-        : base(options)
-    {
-    }
+        : base(options) { }
 
     public DbSet<Lesson> Lessons => Set<Lesson>();
     public DbSet<LessonRegistration> LessonRegistrations => Set<LessonRegistration>();

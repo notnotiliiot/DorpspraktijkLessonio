@@ -1,9 +1,11 @@
 using DorpspraktijkLessonio.Domain.Enums;
+using System.ComponentModel.DataAnnotations;
 
 namespace DorpspraktijkLessonio.Domain.Entities;
 
 public class CreditTransaction
 {
+    [Key]
     public Guid Id { get; set; }
     public Guid ClientId { get; set; }
     public Client Client { get; set; } = null!;
