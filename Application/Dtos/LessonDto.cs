@@ -11,5 +11,6 @@ public record LessonDto(
     int PriceInCredits,
     int MaxParticipants,
     LessonStatus Status,
-    Guid TrainerId
+    Guid TrainerId,
+    int CancellationDeadlineHours
 );

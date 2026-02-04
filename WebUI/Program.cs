@@ -3,8 +3,33 @@ using Infrastructure;
 using Application;
 using Infrastructure.Persistence;
 using Microsoft.EntityFrameworkCore;
+using Microsoft.AspNetCore.Identity;
+using Microsoft.AspNetCore.Identity.EntityFrameworkCore;
+using Application.Abstractions;
+using Infrastructure.Email;
+using Infrastructure.Services;
 
 var builder = WebApplication.CreateBuilder(args);
+
+// Add ASP.NET Core Identity
+builder.Services.AddIdentity<Infrastructure.Identity.ApplicationUser, Microsoft.AspNetCore.Identity.IdentityRole>(options =>
+{
+    options.SignIn.RequireConfirmedAccount = false;
+})
+    .AddEntityFrameworkStores<LessonioDbContext>();
+
+// Register SendGrid email service
+builder.Services.AddScoped<IEmailService, SendGridEmailService>();
+builder.Services.AddScoped<IWaitlistService, WaitlistService>();
+
+// Add authorization policies
+builder.Services.AddAuthorization(options =>
+{
+    options.AddPolicy("TrainerOnly", policy =>
+        policy.RequireRole(Infrastructure.Identity.Roles.Trainer, Infrastructure.Identity.Roles.Admin));
+    options.AddPolicy("ClientOnly", policy =>
+        policy.RequireRole(Infrastructure.Identity.Roles.Client));
+});
 
 // Add services to the container.
 builder.Services.AddRazorComponents()

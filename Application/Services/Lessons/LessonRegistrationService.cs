@@ -1,6 +1,5 @@
 using Application.Abstractions;
 using Application.Dtos;
-
 using Application.Exceptions;
 using DorpspraktijkLessonio.Domain.Enums;
 using Application.Services.MembershipCards;
@@ -13,17 +12,20 @@ public class LessonRegistrationService : ILessonRegistrationService
     private readonly ILessonRepository _lessonRepository;
     private readonly ICreditTransactionService _creditService;
     private readonly IMembershipCardService _membershipCardService;
+    private readonly IEmailService _emailService;
 
     public LessonRegistrationService(
         ILessonRegistrationRepository registrationRepository,
         ILessonRepository lessonRepository,
         ICreditTransactionService creditService,
-        IMembershipCardService membershipCardService)
+        IMembershipCardService membershipCardService,
+        IEmailService emailService)
     {
         _registrationRepository = registrationRepository;
         _lessonRepository = lessonRepository;
         _creditService = creditService;
         _membershipCardService = membershipCardService;
+        _emailService = emailService;
     }
 
     public async Task ConfirmMultipleAttendancesAsync(IEnumerable<Guid> registrationIds, Guid trainerId)
@@ -74,9 +76,12 @@ public class LessonRegistrationService : ILessonRegistrationService
         );
 
         await _registrationRepository.AddAsync(registration);
-
         // 7. Reserve credits
         await _creditService.CreateReservationAsync(clientId, registration.Id, lesson.PriceInCredits);
+        // 8. Send registration confirmation email
+        await _emailService.SendRegistrationConfirmationAsync(
+            email: await _lessonRepository.GetClientEmailAsync(clientId),
+            lessonTitle: lesson.Title);
     }
 
     public async Task ConfirmAttendanceAsync(Guid registrationId, Guid trainerId)
@@ -128,8 +133,8 @@ public class LessonRegistrationService : ILessonRegistrationService
             ?? throw new NotFoundException("Lesson not found");
 
         var hoursUntilLesson = (lesson.StartTime - DateTime.UtcNow).TotalHours;
-        if (hoursUntilLesson < 24) // Default cancellation deadline
-            throw new BusinessRuleException($"Cannot cancel within 24 hours of the lesson");
+        if (hoursUntilLesson < lesson.CancellationDeadlineHours)
+            throw new BusinessRuleException($"Cannot cancel within {lesson.CancellationDeadlineHours} hours of the lesson");
 
         var updated = registration with { Status = RegistrationStatus.Cancelled };
         await _registrationRepository.UpdateAsync(updated);

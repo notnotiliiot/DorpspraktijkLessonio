@@ -17,4 +17,5 @@ public class Lesson
     public Guid TrainerId { get; set; }
     public Trainer Trainer { get; set; } = null!;
     public List<LessonRegistration> Registrations { get; set; } = new();
+    public int CancellationDeadlineHours { get; set; } = 24;
 }

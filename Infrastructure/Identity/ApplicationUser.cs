@@ -1,11 +1,9 @@
 using Microsoft.AspNetCore.Identity;
 
-namespace DorpspraktijkLessonio.Domain.Entities;
+namespace Infrastructure.Identity;
 
 public class ApplicationUser : IdentityUser
 {
-    // Add your custom properties here
     public string? FirstName { get; set; }
     public string? LastName { get; set; }
-    // You can add more fields as needed
 }

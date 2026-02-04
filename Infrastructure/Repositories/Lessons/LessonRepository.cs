@@ -27,7 +27,8 @@ public class LessonRepository : ILessonRepository
                 l.PriceInCredits,
                 l.MaxParticipants,
                 l.Status,
-                l.TrainerId))
+                l.TrainerId,
+                l.CancellationDeadlineHours))
             .ToListAsync();
     }
 
@@ -44,7 +45,13 @@ public class LessonRepository : ILessonRepository
                 l.PriceInCredits,
                 l.MaxParticipants,
                 l.Status,
-                l.TrainerId))
+                l.TrainerId,
+                l.CancellationDeadlineHours))
             .SingleOrDefaultAsync();
+    }
+    public async Task<string?> GetClientEmailAsync(Guid clientId)
+    {
+        var client = await _context.Clients.FindAsync(clientId);
+        return client?.Email;
     }
 }
