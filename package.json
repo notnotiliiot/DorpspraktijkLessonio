@@ -1,0 +1,12 @@
+{
+  "name": "dorpspraktijk-lessonio",
+  "version": "1.0.0",
+  "private": true,
+  "devDependencies": {
+    "tailwindcss": "^3.4.3"
+  },
+  "scripts": {
+    "build:css": "tailwindcss -i ./WebUI/Styles/app.css -o ./WebUI/wwwroot/css/app.css --minify",
+    "watch:css": "tailwindcss -i ./WebUI/Styles/app.css -o ./WebUI/wwwroot/css/app.css --watch"
+  }
+}

@@ -1,3 +1,13 @@
+in Developer Powershell...
+ga naar root solution folder:
+c:\git\DorpspraktijkLessonio\
+
+... en type:
+
+npm install
+npm run build:css
+
+
 # Dorpspraktijk Lessonio
 
 A digital lesson and credit system for sports, coaching, or group classes where customers purchase credits in advance and only pay for lessons they actually attended.

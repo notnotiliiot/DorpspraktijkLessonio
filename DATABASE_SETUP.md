@@ -169,3 +169,32 @@ For production deployment:
 ✅ **Phase 1.2 Complete** - Database is configured and ready!
 
 Continue to **Phase 1.3** in the Implementation Plan to add Core Services (CreditTransactionService, LessonRegistrationService)
+ 
+## Entity Framework Migration Commands (Package Manager Console)
+
+If you prefer to use the Visual Studio **Package Manager Console** (PMC) instead of the CLI, use the following commands. Make sure to set the **Default Project** in PMC to `Infrastructure` and run the commands from the solution root.
+
+### Create a New Migration
+```powershell
+Add-Migration MigrationName -StartupProject WebUI -Context LessonioDbContext
+```
+
+### Apply Migrations
+```powershell
+Update-Database -StartupProject WebUI -Context LessonioDbContext
+```
+
+### Remove Last Migration (if not applied)
+```powershell
+Remove-Migration -StartupProject WebUI -Context LessonioDbContext
+```
+
+### List All Migrations
+```powershell
+Get-Migration -StartupProject WebUI -Context LessonioDbContext
+```
+
+### Generate SQL Script
+```powershell
+Script-Migration -StartupProject WebUI -Context LessonioDbContext -Output migration.sql
+```
