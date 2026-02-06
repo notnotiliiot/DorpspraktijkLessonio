@@ -1,22 +1,30 @@
 ﻿@inherits LayoutComponentBase
 
-<div class="min-h-screen bg-gray-100">
-    <NavMenu/>
+<div class="min-h-screen bg-[#F5EFE7] flex flex-col">
+    <NavMenu />
 
-    <main>
+    <!-- fixed navbar height ≈ 64px (h-16) -->
+    <main class="flex-1 pt-16">
         @Body
     </main>
+
+    <Footer />
 </div>
 
-<div id="blazor-error-ui" class="fixed bottom-0 left-0 right-0 bg-red-600 text-white p-4 shadow-lg z-50">
-    <div class="max-w-7xl mx-auto flex items-center justify-between">
-        <div class="flex items-center">
-            <span class="mr-4">⚠️</span>
-            <span>An unhandled error has occurred.</span>
+<!-- Keep blazor error UI, but make it match minimal style -->
+<div id="blazor-error-ui" class="fixed bottom-4 left-1/2 -translate-x-1/2 z-50 hidden">
+    <div class="max-w-xl w-[calc(100vw-2rem)] bg-white border border-slate-200 rounded-2xl shadow p-4 flex items-center justify-between gap-3">
+        <div class="text-sm text-slate-700">
+            <span class="font-medium text-slate-900">Something went wrong.</span>
+            <span class="ml-2">Please reload the page.</span>
         </div>
         <div class="flex gap-2">
-            <a href="" class="bg-white text-red-600 px-4 py-2 rounded hover:bg-gray-100 transition-colors">Reload</a>
-            <a class="bg-red-700 text-white px-4 py-2 rounded hover:bg-red-800 transition-colors cursor-pointer">🗙</a>
+            <a href="" class="px-4 py-2 rounded-full border border-slate-300 hover:bg-slate-50 text-sm">
+                Reload
+            </a>
+            <a class="px-4 py-2 rounded-full bg-slate-900 text-white hover:bg-slate-800 text-sm cursor-pointer">
+                Close
+            </a>
         </div>
     </div>
 </div>
