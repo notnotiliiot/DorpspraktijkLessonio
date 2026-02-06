@@ -1,14 +1,13 @@
 /** @type {import('tailwindcss').Config} */
 module.exports = {
-  content: [
-    './Components/**/*.{razor,html,cshtml}',
-    './wwwroot/**/*.html',
-    './node_modules/flowbite/**/*.js'
-  ],
-  theme: {
-    extend: {},
-  },
-  plugins: [
-    require('flowbite/plugin')
-  ],
-}
+    content: [
+        "./Components/**/*.razor",
+        "./Pages/**/*.razor",
+        "./App.razor",
+        "./Routes.razor"
+    ],
+    theme: {
+        extend: {},
+    },
+    plugins: []
+};

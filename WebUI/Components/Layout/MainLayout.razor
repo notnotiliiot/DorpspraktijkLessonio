@@ -1,30 +1,12 @@
 ﻿@inherits LayoutComponentBase
 
-<div class="min-h-screen bg-[#F5EFE7] flex flex-col">
+<div class="min-h-screen flex flex-col bg-gray-50">
+
     <NavMenu />
 
-    <!-- fixed navbar height ≈ 64px (h-16) -->
-    <main class="flex-1 pt-16">
+    <main class="flex-grow max-w-7xl mx-auto w-full px-4 py-8">
         @Body
     </main>
 
     <Footer />
-</div>
-
-<!-- Keep blazor error UI, but make it match minimal style -->
-<div id="blazor-error-ui" class="fixed bottom-4 left-1/2 -translate-x-1/2 z-50 hidden">
-    <div class="max-w-xl w-[calc(100vw-2rem)] bg-white border border-slate-200 rounded-2xl shadow p-4 flex items-center justify-between gap-3">
-        <div class="text-sm text-slate-700">
-            <span class="font-medium text-slate-900">Something went wrong.</span>
-            <span class="ml-2">Please reload the page.</span>
-        </div>
-        <div class="flex gap-2">
-            <a href="" class="px-4 py-2 rounded-full border border-slate-300 hover:bg-slate-50 text-sm">
-                Reload
-            </a>
-            <a class="px-4 py-2 rounded-full bg-slate-900 text-white hover:bg-slate-800 text-sm cursor-pointer">
-                Close
-            </a>
-        </div>
-    </div>
 </div>
