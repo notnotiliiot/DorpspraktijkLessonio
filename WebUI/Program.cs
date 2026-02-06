@@ -21,6 +21,7 @@ builder.Services.AddIdentity<Infrastructure.Identity.ApplicationUser, Microsoft.
 // Register SendGrid email service
 builder.Services.AddScoped<IEmailService, SendGridEmailService>();
 builder.Services.AddScoped<IWaitlistService, WaitlistService>();
+builder.Services.AddScoped<IQrCodeService, QrCodeService>();
 
 // Add authorization policies
 builder.Services.AddAuthorization(options =>

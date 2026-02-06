@@ -1,0 +1,31 @@
+@page "/qr-checkin"
+@inject Application.Abstractions.IQrCodeService QrCodeService
+
+<PageTitle>QR Code Check-In</PageTitle>
+
+<div class="max-w-4xl mx-auto p-8">
+    <h1 class="text-3xl font-bold mb-6">QR Code Check-In</h1>
+    <div class="bg-white rounded shadow p-6 text-gray-700">
+        <p>This is a placeholder for the QR code check-in system. Here you will scan or display QR codes for lesson attendance.</p>
+        <div class="mt-6">
+            <button class="btn btn-primary" @onclick="GenerateSampleQr">Generate Sample QR Code</button>
+        </div>
+        @if (QrImage != null)
+        {
+            <div class="mt-6">
+                <img src="@QrImage" alt="QR Code" class="mx-auto" />
+            </div>
+        }
+    </div>
+</div>
+
+@code {
+    private string? QrImage;
+
+    private void GenerateSampleQr()
+    {
+        var token = QrCodeService.GenerateCheckInToken(Guid.NewGuid());
+        var bytes = QrCodeService.GenerateQrCode(token);
+        QrImage = $"data:image/png;base64,{Convert.ToBase64String(bytes)}";
+    }
+}

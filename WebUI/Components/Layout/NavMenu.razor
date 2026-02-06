@@ -46,6 +46,37 @@
                         </svg>
                         Register
                     </NavLink>
+
+                    <NavLink href="lessons" class="@GetNavLinkClass("lessons")">
+                        <svg class="w-5 h-5 inline-block mr-1" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12h6m2 0a2 2 0 01-2 2H9a2 2 0 01-2-2V7a2 2 0 012-2h6a2 2 0 012 2v5z" />
+                        </svg>
+                        Lessons
+                    </NavLink>
+                    <NavLink href="client/dashboard" class="@GetNavLinkClass("client/dashboard")">
+                        <svg class="w-5 h-5 inline-block mr-1" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 3h18v18H3V3z" />
+                        </svg>
+                        Client Dashboard
+                    </NavLink>
+                    <NavLink href="trainer/dashboard" class="@GetNavLinkClass("trainer/dashboard")">
+                        <svg class="w-5 h-5 inline-block mr-1" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3" />
+                        </svg>
+                        Trainer Dashboard
+                    </NavLink>
+                    <NavLink href="waitlist" class="@GetNavLinkClass("waitlist")">
+                        <svg class="w-5 h-5 inline-block mr-1" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 17l4 4 4-4m0-5V3" />
+                        </svg>
+                        Waitlist
+                    </NavLink>
+                    <NavLink href="qr-checkin" class="@GetNavLinkClass("qr-checkin")">
+                        <svg class="w-5 h-5 inline-block mr-1" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 4h16v16H4V4z" />
+                        </svg>
+                        QR Check-In
+                    </NavLink>
                 </div>
             </div>
 
@@ -104,6 +135,37 @@
                         <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4" />
                     </svg>
                     Register
+                </NavLink>
+
+                <NavLink href="lessons" class="@GetMobileNavLinkClass("lessons")" @onclick="ToggleMobileMenu">
+                    <svg class="w-5 h-5 inline-block mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12h6m2 0a2 2 0 01-2 2H9a2 2 0 01-2-2V7a2 2 0 012-2h6a2 2 0 012 2v5z" />
+                    </svg>
+                    Lessons
+                </NavLink>
+                <NavLink href="client/dashboard" class="@GetMobileNavLinkClass("client/dashboard")" @onclick="ToggleMobileMenu">
+                    <svg class="w-5 h-5 inline-block mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 3h18v18H3V3z" />
+                    </svg>
+                    Client Dashboard
+                </NavLink>
+                <NavLink href="trainer/dashboard" class="@GetMobileNavLinkClass("trainer/dashboard")" @onclick="ToggleMobileMenu">
+                    <svg class="w-5 h-5 inline-block mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3" />
+                    </svg>
+                    Trainer Dashboard
+                </NavLink>
+                <NavLink href="waitlist" class="@GetMobileNavLinkClass("waitlist")" @onclick="ToggleMobileMenu">
+                    <svg class="w-5 h-5 inline-block mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 17l4 4 4-4m0-5V3" />
+                    </svg>
+                    Waitlist
+                </NavLink>
+                <NavLink href="qr-checkin" class="@GetMobileNavLinkClass("qr-checkin")" @onclick="ToggleMobileMenu">
+                    <svg class="w-5 h-5 inline-block mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 4h16v16H4V4z" />
+                    </svg>
+                    QR Check-In
                 </NavLink>
             </div>
         </div>
