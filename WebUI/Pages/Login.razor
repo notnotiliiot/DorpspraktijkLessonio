@@ -5,26 +5,50 @@
 @inject SignInManager<Infrastructure.Identity.ApplicationUser> SignInManager
 @inject NavigationManager Navigation
 
-<h3>Login</h3>
-
-@if (!string.IsNullOrEmpty(ErrorMessage))
-{
-    <div class="text-red-600">@ErrorMessage</div>
-}
-
-<EditForm Model="loginModel" OnValidSubmit="HandleLogin">
-    <DataAnnotationsValidator />
-    <ValidationSummary />
-    <div>
-        <label>Email</label>
-        <InputText @bind-Value="loginModel.Email" class="form-input" />
+<div class="min-h-screen bg-slate-50 flex flex-col justify-center py-12 sm:px-6 lg:px-8">
+    <div class="sm:mx-auto sm:w-full sm:max-w-md">
+        <h1 class="text-3xl font-extrabold text-gray-900 text-center mb-2">Sign in to your account</h1>
+        <p class="mt-0 mb-8 text-center text-gray-500 text-base">Welkom terug bij Dorpspraktijk Lessonio.</p>
     </div>
-    <div>
-        <label>Password</label>
-        <InputText @bind-Value="loginModel.Password" type="password" class="form-input" />
+
+    <div class="mt-2 sm:mx-auto sm:w-full sm:max-w-md">
+        <div class="bg-white py-8 px-6 shadow-sm border border-slate-200 rounded-2xl sm:px-10">
+            @if (!string.IsNullOrEmpty(ErrorMessage))
+            {
+                <div class="mb-4 text-red-600 text-sm text-center">@ErrorMessage</div>
+            }
+
+            <EditForm Model="loginModel" OnValidSubmit="HandleLogin">
+                <DataAnnotationsValidator />
+                <ValidationSummary class="mb-4" />
+
+                <div class="space-y-5">
+                    <div>
+                        <label for="email" class="block text-sm font-medium text-gray-700 mb-1">Email</label>
+                        <InputText id="email" @bind-Value="loginModel.Email" class="w-full rounded-xl border border-slate-200 px-4 py-3 text-sm focus:outline-none focus:ring-2 focus:ring-slate-900/10 focus:border-slate-400 bg-white" placeholder="you@email.com" />
+                    </div>
+                    <div>
+                        <label for="password" class="block text-sm font-medium text-gray-700 mb-1">Password</label>
+                        <InputText id="password" @bind-Value="loginModel.Password" type="password" class="w-full rounded-xl border border-slate-200 px-4 py-3 text-sm focus:outline-none focus:ring-2 focus:ring-slate-900/10 focus:border-slate-400 bg-white" placeholder="••••••••" />
+                    </div>
+                    <div>
+                        <button type="submit" class="w-full rounded-full bg-black text-white px-5 py-3 font-medium text-base hover:opacity-90 transition">
+                            Login
+                        </button>
+                    </div>
+                </div>
+            </EditForm>
+
+            <div class="mt-6 text-center">
+                <span class="text-sm text-gray-500">Don't have an account?</span>
+                <a href="/register" class="ml-1 text-sm text-black font-medium hover:underline">Create one</a>
+            </div>
+            <div class="mt-4 text-xs text-gray-400 text-center">
+                By logging in, you agree to our <a href="#" class="underline hover:text-gray-600">Terms of Service</a> and <a href="#" class="underline hover:text-gray-600">Privacy Policy</a>.
+            </div>
+        </div>
     </div>
-    <button type="submit" class="btn btn-primary">Login</button>
-</EditForm>
+</div>
 
 @code {
     private LoginModel loginModel = new();

@@ -9,14 +9,14 @@ Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Application", "Application\
 EndProject
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Infrastructure", "Infrastructure\Infrastructure.csproj", "{552D3D48-1545-4ED1-9647-6BA2F3BE615D}"
 EndProject
-Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "WebUI", "WebUI\WebUI.csproj", "{C199482F-6871-4019-AFB7-11198DE3EC90}"
-EndProject
 Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "Documentation", "Documentation", "{EE60D1DC-1D14-43D3-B81A-B827D11D3767}"
 	ProjectSection(SolutionItems) = preProject
 		DATABASE_SETUP.md = DATABASE_SETUP.md
 		IMPLEMENTATION_PLAN.md = IMPLEMENTATION_PLAN.md
 		README.md = README.md
 	EndProjectSection
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Dorpspraktijk.Lessonio.WebUI", "Dorpspraktijk.Lessonio.WebUI\Dorpspraktijk.Lessonio.WebUI.csproj", "{0B008124-65B7-40B7-988A-A635A132E5D6}"
 EndProject
 Global
 	GlobalSection(SolutionConfigurationPlatforms) = preSolution
@@ -36,10 +36,10 @@ Global
 		{552D3D48-1545-4ED1-9647-6BA2F3BE615D}.Debug|Any CPU.Build.0 = Debug|Any CPU
 		{552D3D48-1545-4ED1-9647-6BA2F3BE615D}.Release|Any CPU.ActiveCfg = Release|Any CPU
 		{552D3D48-1545-4ED1-9647-6BA2F3BE615D}.Release|Any CPU.Build.0 = Release|Any CPU
-		{C199482F-6871-4019-AFB7-11198DE3EC90}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
-		{C199482F-6871-4019-AFB7-11198DE3EC90}.Debug|Any CPU.Build.0 = Debug|Any CPU
-		{C199482F-6871-4019-AFB7-11198DE3EC90}.Release|Any CPU.ActiveCfg = Release|Any CPU
-		{C199482F-6871-4019-AFB7-11198DE3EC90}.Release|Any CPU.Build.0 = Release|Any CPU
+		{0B008124-65B7-40B7-988A-A635A132E5D6}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{0B008124-65B7-40B7-988A-A635A132E5D6}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{0B008124-65B7-40B7-988A-A635A132E5D6}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{0B008124-65B7-40B7-988A-A635A132E5D6}.Release|Any CPU.Build.0 = Release|Any CPU
 	EndGlobalSection
 	GlobalSection(SolutionProperties) = preSolution
 		HideSolutionNode = FALSE

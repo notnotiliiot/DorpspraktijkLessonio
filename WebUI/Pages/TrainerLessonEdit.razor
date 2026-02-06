@@ -1,0 +1,36 @@
+@page "/trainer/lesson-edit"
+
+<PageTitle>Les aanmaken/bewerken</PageTitle>
+
+<section class="bg-white w-full">
+    <div class="max-w-xl mx-auto px-6 py-8">
+        <h2 class="text-2xl font-bold mb-6">Les aanmaken/bewerken</h2>
+        <form class="bg-white rounded-xl shadow-md p-6 border border-gray-100">
+            <div class="mb-4">
+                <label class="block mb-1 font-medium">Titel</label>
+                <input type="text" class="w-full border border-gray-300 rounded px-3 py-2" placeholder="Les titel" />
+            </div>
+            <div class="mb-4">
+                <label class="block mb-1 font-medium">Datum</label>
+                <input type="date" class="w-full border border-gray-300 rounded px-3 py-2" />
+            </div>
+            <div class="mb-4">
+                <label class="block mb-1 font-medium">Tijd</label>
+                <input type="time" class="w-full border border-gray-300 rounded px-3 py-2" />
+            </div>
+            <div class="mb-4">
+                <label class="block mb-1 font-medium">Prijs (credits)</label>
+                <input type="number" class="w-full border border-gray-300 rounded px-3 py-2" min="1" />
+            </div>
+            <div class="mb-4">
+                <label class="block mb-1 font-medium">Trainer</label>
+                <input type="text" class="w-full border border-gray-300 rounded px-3 py-2" placeholder="Trainer naam" />
+            </div>
+            <div class="mb-4">
+                <label class="block mb-1 font-medium">Max deelnemers</label>
+                <input type="number" class="w-full border border-gray-300 rounded px-3 py-2" min="1" />
+            </div>
+            <button type="submit" class="bg-blue-600 text-white px-4 py-2 rounded shadow hover:bg-blue-700 transition">Opslaan</button>
+        </form>
+    </div>
+</section>
