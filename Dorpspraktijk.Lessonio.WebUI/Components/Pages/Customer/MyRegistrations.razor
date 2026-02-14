@@ -1,5 +1,120 @@
-﻿<h3>MyRegistrations</h3>
+﻿@page "/customer/registrations"
+@using Dorpspraktijk.Lessonio.WebUI.Components.UI
+@using Dorpspraktijk.Lessonio.WebUI.Components.ViewModels
+
+<CustomerLayout>
+
+<div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
+
+    <!-- Header -->
+    <div class="mb-8">
+        <h1 class="text-3xl font-bold text-gray-900">
+            My Registrations
+        </h1>
+        <p class="text-gray-600 mt-2">
+            View and manage your lesson registrations
+        </p>
+    </div>
+
+    <!-- Info Banner -->
+        <Alert Variant="AlertVariant.Info" Class="mb-6">
+        <AlertDescription Class="text-blue-900">
+            <strong>Understanding credit states:</strong><br />
+            <span class="font-medium text-yellow-700">Reserved</span> – Credits are held but not yet charged.<br />
+            <span class="font-medium text-red-700">Deducted</span> – Credits charged after confirmed attendance.<br />
+            <span class="font-medium text-green-700">Released</span> – Reserved credits returned to balance.
+        </AlertDescription>
+    </Alert>
+
+    <!-- Tabs -->
+    <div class="flex gap-4 mb-6 border-b pb-2">
+        <button class="@GetTabClass(UpcomingTab)" @onclick="() => ActiveTab = UpcomingTab">
+            Upcoming (@UpcomingRegistrations.Count)
+        </button>
+
+        <button class="@GetTabClass(PastTab)" @onclick="() => ActiveTab = PastTab">
+            Past (@PastRegistrations.Count)
+        </button>
+    </div>
+
+    <!-- UPCOMING -->
+    @if (ActiveTab == "upcoming")
+    {
+        @if (!UpcomingRegistrations.Any())
+        {
+            <Card>
+                <CardContent Class="py-12 text-center">
+                    <p class="text-gray-500">No upcoming registrations</p>
+                </CardContent>
+            </Card>
+        }
+        else
+        {
+            @foreach (var item in UpcomingRegistrations)
+            {
+                <RegistrationCard Item="item" />
+            }
+        }
+    }
+
+    <!-- PAST -->
+    @if (ActiveTab == "past")
+    {
+        @if (!PastRegistrations.Any())
+        {
+            <Card>
+                <CardContent Class="py-12 text-center">
+                    <p class="text-gray-500">No past registrations</p>
+                </CardContent>
+            </Card>
+        }
+        else
+        {
+            @foreach (var item in PastRegistrations)
+            {
+                <RegistrationCard Item="item" />
+            }
+        }
+    }
+
+</div>
+
+</CustomerLayout>
 
 @code {
+
+    private string ActiveTab = UpcomingTab;
+    private const string UpcomingTab = "upcoming";
+    private const string PastTab = "past";
+
+    // ----------------------------
+    // MOCK DATA (UI phase only)
+    // ----------------------------
+
+    private List<RegistrationVm> Registrations = new()
+    {
+        new(1,"Pilates Core","Emma Johnson",DateTime.Today.AddDays(2),"18:00",3,"registered","reserved"),
+        new(2,"Yoga Flow","Sophie Adams",DateTime.Today.AddDays(-5),"19:30",2,"attended","deducted"),
+        new(3,"HIIT Express","Emma Johnson",DateTime.Today.AddDays(-10),"09:00",3,"no-show","released")
+    };
+
+    private List<RegistrationVm> UpcomingRegistrations =>
+        Registrations
+            .Where(r => r.Date >= DateTime.Today && r.Status == "registered")
+            .OrderBy(r => r.Date)
+            .ToList();
+
+    private List<RegistrationVm> PastRegistrations =>
+        Registrations
+            .Where(r => r.Date < DateTime.Today || r.Status != "registered")
+            .OrderByDescending(r => r.Date)
+            .ToList();
+
+    private string GetTabClass(string tab) =>
+        ActiveTab == tab
+            ? "px-4 py-2 font-medium border-b-2 border-indigo-600 text-indigo-600"
+            : "px-4 py-2 text-gray-600 hover:text-gray-900";
+
+    // ViewModel moved to Components/ViewModels/RegistrationVm.cs
 
 }

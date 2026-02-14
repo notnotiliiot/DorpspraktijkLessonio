@@ -1,0 +1,96 @@
+﻿@page "/dev/routes"
+@inject NavigationManager NavigationManager
+@using Dorpspraktijk.Lessonio.WebUI.Components.UI
+
+<PageHeader Title="DEV: Page Routes" Subtitle="Quick navigation for all pages during development." />
+
+<Card>
+    <div class="overflow-x-auto">
+        <Table>
+            <thead>
+                <tr class="bg-gray-100">
+                    <th class="px-4 py-2 text-left text-gray-700 font-medium">Group</th>
+                    <th class="px-4 py-2 text-left text-gray-700 font-medium">Route</th>
+                    <th class="px-4 py-2"></th>
+                </tr>
+            </thead>
+            <tbody>
+                @foreach (var group in RouteGroups)
+                {
+                    foreach (var route in group.Routes)
+                    {
+                        <tr class="border-b">
+                            <td class="px-4 py-2">@group.Name</td>
+                            <td class="px-4 py-2 font-mono">@route.Path</td>
+                            <td class="px-4 py-2">
+                                <Button Variant="ButtonVariant.Primary" Class="px-4 py-1" OnClick="@(() => NavigationManager.NavigateTo(route.Path))">Open</Button>
+                            </td>
+                        </tr>
+                    }
+                }
+            </tbody>
+        </Table>
+    </div>
+</Card>
+
+@code {
+    private List<RouteGroup> RouteGroups = new()
+    {
+        new RouteGroup("Public", new[]
+        {
+            new RouteEntry("/", "LandingPage"),
+            new RouteEntry("/login", "Login"),
+            new RouteEntry("/signup", "Signup"),
+            new RouteEntry("/trainer/login", "Trainer Login")
+        }),
+        new RouteGroup("Customer", new[]
+        {
+            new RouteEntry("/customer/dashboard", "Dashboard"),
+            new RouteEntry("/customer/lessons", "LessonsOverview"),
+            new RouteEntry("/customer/lessons/1", "LessonDetail (example id)"),
+            new RouteEntry("/customer/registrations", "MyRegistrations"),
+            new RouteEntry("/customer/credits", "CreditHistory"),
+            new RouteEntry("/customer/buy-credits", "BuyCredits"),
+            new RouteEntry("/customer/payment/success", "PaymentSuccess"),
+            new RouteEntry("/customer/payment/failed", "PaymentFailure")
+        }),
+        new RouteGroup("Trainer", new[]
+        {
+            new RouteEntry("/trainer/dashboard", "TrainerDashboard"),
+            new RouteEntry("/trainer/lessons", "LessonManagement"),
+            new RouteEntry("/trainer/lessons/edit/1", "CreateEditLesson (example id)"),
+            new RouteEntry("/trainer/lessons/1", "TrainerLessonDetail (example id)"),
+            new RouteEntry("/trainer/attendance/1", "AttendanceScreen (example id)")
+        }),
+        new RouteGroup("Admin", new[]
+        {
+            new RouteEntry("/admin/audit", "AuditPage")
+        }),
+        new RouteGroup("Shared", new[]
+        {
+            new RouteEntry("/profile", "ProfilePage")
+        })
+    };
+
+    private class RouteGroup
+    {
+        public string Name { get; }
+        public RouteEntry[] Routes { get; }
+        public RouteGroup(string name, RouteEntry[] routes)
+        {
+            Name = name;
+            Routes = routes;
+        }
+    }
+
+    private class RouteEntry
+    {
+        public string Path { get; }
+        public string Name { get; }
+        public RouteEntry(string path, string name)
+        {
+            Path = path;
+            Name = name;
+        }
+    }
+}

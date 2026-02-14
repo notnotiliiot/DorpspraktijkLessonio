@@ -1,5 +1,188 @@
-﻿<h3>LessonsOverview</h3>
+﻿@page "/customer/lessons"
+@using Dorpspraktijk.Lessonio.WebUI.Components.UI
+@inject NavigationManager Navigation
+
+<CustomerLayout>
+
+<div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
+
+    <!-- Header -->
+    <div class="mb-8">
+        <h1 class="text-3xl font-bold text-gray-900">
+            Browse Lessons
+        </h1>
+        <p class="text-gray-600 mt-2">
+            Find and register for upcoming lessons
+        </p>
+    </div>
+
+    <!-- Filters -->
+    <Card Class="mb-6">
+        <CardContent Class="pt-6">
+            <div class="grid grid-cols-1 md:grid-cols-4 gap-4">
+
+                <!-- Search -->
+                <div class="md:col-span-2">
+                    <input class="border rounded px-3 py-2 w-full" placeholder="Search lessons..." @bind="SearchQuery" />
+                </div>
+
+                <!-- Status -->
+                <select class="border rounded px-3 py-2"
+                        @bind="StatusFilter">
+                    <option value="all">All Statuses</option>
+                    <option value="open">Open</option>
+                    <option value="full">Full</option>
+                    <option value="closed">Closed</option>
+                </select>
+
+                <!-- Trainer -->
+                <select class="border rounded px-3 py-2"
+                        @bind="TrainerFilter">
+                    <option value="all">All Trainers</option>
+
+                    @foreach (var trainer in UniqueTrainers)
+                    {
+                        <option value="@trainer">@trainer</option>
+                    }
+                </select>
+
+            </div>
+        </CardContent>
+    </Card>
+
+    <!-- Lessons Grid -->
+
+    @if (!FilteredLessons.Any())
+    {
+        <Card>
+            <CardContent Class="py-12 text-center">
+                <p class="text-gray-500">
+                    No lessons found
+                </p>
+            </CardContent>
+        </Card>
+    }
+    else
+    {
+        <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
+
+            @foreach (var lesson in FilteredLessons)
+            {
+                <Card Class="hover:shadow-lg transition-shadow">
+                    <CardContent Class="pt-6">
+
+                        <div class="flex justify-between items-start mb-3">
+                            <h3 class="text-lg font-semibold">
+                                @lesson.Title
+                            </h3>
+
+                            <Badge Class="@GetStatusBadgeClass(lesson.Status)">
+                                @lesson.Status
+                            </Badge>
+                        </div>
+
+                        <div class="space-y-2 mb-4 text-sm text-gray-600">
+                            <div>
+                                @lesson.Date.ToString("ddd, MMM d") at @lesson.Time
+                            </div>
+
+                            <div>
+                                @lesson.TrainerName
+                            </div>
+
+                            <div>
+                                @lesson.PriceInCredits credits
+                            </div>
+                        </div>
+
+                        <div class="flex justify-between items-center pt-4 border-t">
+                            <span class="text-sm text-gray-600">
+                                @(lesson.SpotsLeft > 0
+                                    ? $"{lesson.SpotsLeft} spots left"
+                                    : "Full")
+                            </span>
+
+                            <Button Variant="ButtonVariant.Secondary"
+                                    OnClick="@(() => Navigation.NavigateTo($"/customer/lessons/{lesson.Id}"))">
+                                View Details
+                            </Button>
+                        </div>
+
+                    </CardContent>
+                </Card>
+            }
+
+        </div>
+    }
+
+</div>
+
+</CustomerLayout>
 
 @code {
 
+    // -----------------------------
+    // FILTER STATE
+    // -----------------------------
+
+    private string SearchQuery { get; set; } = "";
+    private string StatusFilter { get; set; } = "all";
+    private string TrainerFilter { get; set; } = "all";
+
+    // -----------------------------
+    // MOCK DATA (UI phase only)
+    // -----------------------------
+
+    private List<LessonVm> Lessons = new()
+    {
+        new(1,"Pilates Core","Emma Johnson","open",3,20,12,DateTime.Today.AddDays(3),"18:00"),
+        new(2,"Yoga Flow","Sophie Adams","open",2,15,15,DateTime.Today.AddDays(1),"19:30"),
+        new(3,"Strength Training","Mark Peters","closed",4,18,18,DateTime.Today.AddDays(5),"17:00"),
+        new(4,"HIIT Express","Emma Johnson","full",3,20,20,DateTime.Today.AddDays(2),"09:00"),
+    };
+
+    // -----------------------------
+    // DERIVED DATA
+    // -----------------------------
+
+    private IEnumerable<string> UniqueTrainers =>
+        Lessons.Select(x => x.TrainerName)
+               .Distinct();
+
+    private IEnumerable<LessonVm> FilteredLessons =>
+        Lessons
+            .Where(l =>
+                (string.IsNullOrWhiteSpace(SearchQuery)
+                    || l.Title.Contains(SearchQuery, StringComparison.OrdinalIgnoreCase))
+                && (StatusFilter == "all" || l.Status == StatusFilter)
+                && (TrainerFilter == "all" || l.TrainerName == TrainerFilter)
+            )
+            .OrderBy(l => l.Date);
+
+    private string GetStatusBadgeClass(string status) =>
+        status switch
+        {
+            "open" => "bg-green-100 text-green-800",
+            "full" => "bg-yellow-100 text-yellow-800",
+            "closed" => "bg-gray-100 text-gray-800",
+            _ => "bg-gray-100 text-gray-800"
+        };
+
+    // -----------------------------
+    // VIEW MODEL
+    // -----------------------------
+
+    private record LessonVm(
+        int Id,
+        string Title,
+        string TrainerName,
+        string Status,
+        int PriceInCredits,
+        int MaxParticipants,
+        int RegistrationCount,
+        DateTime Date,
+        string Time)
+    {
+        public int SpotsLeft => MaxParticipants - RegistrationCount;
+    }
 }

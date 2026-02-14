@@ -1,17 +1,25 @@
-﻿<div class="mb-6 flex items-center justify-between">
-    <h1 class="text-2xl font-semibold text-gray-900">
-        @Title
-    </h1>
-
-    @if (Actions is not null)
-    {
+﻿<div class="mb-6">
+    <div class="flex items-center justify-between gap-4">
         <div>
-            @Actions
+            <h1 class="text-2xl font-semibold text-gray-900">@Title</h1>
+
+            @if (!string.IsNullOrWhiteSpace(Subtitle))
+            {
+                <p class="mt-1 text-sm text-gray-500">@Subtitle</p>
+            }
         </div>
-    }
+
+        @if (Actions is not null)
+        {
+            <div class="flex items-center gap-2">
+                @Actions
+            </div>
+        }
+    </div>
 </div>
 
 @code {
     [Parameter] public string Title { get; set; } = "";
+    [Parameter] public string? Subtitle { get; set; }
     [Parameter] public RenderFragment? Actions { get; set; }
 }

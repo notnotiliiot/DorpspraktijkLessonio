@@ -1,0 +1,51 @@
+﻿@using Dorpspraktijk.Lessonio.WebUI.Components.UI
+@using Dorpspraktijk.Lessonio.WebUI.Components.ViewModels
+
+<Card class="mb-4">
+    <CardContent class="pt-6">
+        <div class="flex flex-col md:flex-row md:items-center md:justify-between gap-4">
+            <div class="flex-1">
+                <div class="flex justify-between mb-2">
+                    <h3 class="text-lg font-semibold">
+                        @Item.Title
+                    </h3>
+                    <div class="flex gap-2">
+                        <Badge Class="@GetStatusClass(Item.Status)">
+                            @Item.Status
+                        </Badge>
+                        <Badge Class="@GetCreditClass(Item.CreditState)">
+                            @Item.CreditState
+                        </Badge>
+                    </div>
+                </div>
+                <div class="text-sm text-gray-600 space-y-1">
+                    <p>@Item.Date.ToString("dddd, MMMM d, yyyy") at @Item.Time</p>
+                    <p>Trainer: @Item.Trainer</p>
+                    <p>Credits: @Item.Credits</p>
+                </div>
+            </div>
+        </div>
+    </CardContent>
+</Card>
+
+@code {
+    [Parameter] public RegistrationVm Item { get; set; } = default!;
+
+    private string GetStatusClass(string status) =>
+        status switch
+        {
+            "registered" => "bg-blue-100 text-blue-800",
+            "attended" => "bg-green-100 text-green-800",
+            "no-show" => "bg-red-100 text-red-800",
+            _ => "bg-gray-100 text-gray-800"
+        };
+
+    private string GetCreditClass(string creditState) =>
+        creditState switch
+        {
+            "reserved" => "bg-yellow-100 text-yellow-800",
+            "deducted" => "bg-red-100 text-red-800",
+            "released" => "bg-green-100 text-green-800",
+            _ => "bg-gray-100 text-gray-800"
+        };
+}

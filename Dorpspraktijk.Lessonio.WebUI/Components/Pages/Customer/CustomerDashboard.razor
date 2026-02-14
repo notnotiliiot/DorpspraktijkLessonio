@@ -1,5 +1,86 @@
-﻿<h3>CustomerDashboard</h3>
+﻿@page "/customer/dashboard"
+@layout Dorpspraktijk.Lessonio.WebUI.Components.Layout.CustomerLayout
+@using Dorpspraktijk.Lessonio.WebUI.Components.UI
 
-@code {
+<PageHeader Title="Customer Dashboard"
+            Subtitle="Overview of your lessons and credits" />
 
-}
+<div class="space-y-8">
+
+    <!-- Credit Balance -->
+    <Card>
+        <div class="flex items-center justify-between">
+            <div>
+                <p class="text-sm text-gray-500">Available Credits</p>
+                <p class="text-4xl font-bold text-gray-900">33</p>
+            </div>
+
+            <NavLink href="/customer/buy-credits">
+                <Button Variant="ButtonVariant.Primary">
+                    Buy Credits
+                </Button>
+            </NavLink>
+        </div>
+    </Card>
+
+    <div class="grid lg:grid-cols-2 gap-8">
+
+        <!-- Upcoming Lessons -->
+        <Card>
+            <h3 class="text-lg font-semibold mb-4">Upcoming Lessons</h3>
+
+            <div class="space-y-4">
+                <div class="border rounded-lg p-4">
+                    <div class="flex justify-between">
+                        <div>
+                            <p class="font-semibold">Pilates Core</p>
+                            <p class="text-sm text-gray-500">
+                                Monday, Feb 16 at 11:00
+                            </p>
+                        </div>
+                        <Badge Variant="BadgeVariant.Warning">
+                            Reserved
+                        </Badge>
+                    </div>
+                </div>
+
+                <NavLink href="/customer/registrations">
+                    <Button Variant="ButtonVariant.Secondary"
+                            Class="w-full mt-4">
+                        View All Registrations
+                    </Button>
+                </NavLink>
+            </div>
+        </Card>
+
+        <!-- Recent Activity -->
+        <Card>
+            <h3 class="text-lg font-semibold mb-4">Recent Activity</h3>
+
+            <div class="space-y-4">
+                <div class="border rounded-lg p-4">
+                    <div class="flex justify-between">
+                        <div>
+                            <p class="font-semibold">Badminton Doubles</p>
+                            <p class="text-sm text-gray-500">
+                                February 10, 2026
+                            </p>
+                        </div>
+                        <Badge Variant="BadgeVariant.Success">
+                            Attended
+                        </Badge>
+                    </div>
+                </div>
+
+                <NavLink href="/customer/credits">
+                    <Button Variant="ButtonVariant.Secondary"
+                            Class="w-full mt-4">
+                        View Credit History
+                    </Button>
+                </NavLink>
+            </div>
+        </Card>
+
+    </div>
+
+</div>
