@@ -3,5 +3,6 @@
     Success,
     Warning,
     Danger,
+    Info,
     Neutral
 }
