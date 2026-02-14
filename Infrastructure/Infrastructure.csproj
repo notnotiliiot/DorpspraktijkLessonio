@@ -24,8 +24,4 @@
       <PackageReference Include="QRCoder" Version="1.4.3" />
     </ItemGroup>
 
-    <ItemGroup>
-      <Folder Include="Migrations\" />
-    </ItemGroup>
-
 </Project>

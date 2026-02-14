@@ -8,6 +8,8 @@ public class MembershipCardConfiguration : IEntityTypeConfiguration<MembershipCa
 {
     public void Configure(EntityTypeBuilder<MembershipCard> builder)
     {
+        builder.ToTable("MembershipCard");
+
         builder.HasKey(x => x.Id);
 
         builder.Property(x => x.Name)

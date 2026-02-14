@@ -5,7 +5,7 @@ using DorpspraktijkLessonio.Domain;
 using DorpspraktijkLessonio.Domain.Entities;
 namespace Infrastructure.Persistence;
 
-public class LessonioDbContext : IdentityDbContext<ApplicationUser>
+public class LessonioDbContext : DbContext
 {
     public LessonioDbContext(DbContextOptions<LessonioDbContext> options)
         : base(options) { }

@@ -8,6 +8,8 @@ public class LessonRegistrationConfiguration : IEntityTypeConfiguration<LessonRe
 {
     public void Configure(EntityTypeBuilder<LessonRegistration> builder)
     {
+        builder.ToTable("LessonRegistration");
+
         builder.HasKey(x => x.Id);
 
         builder.Property(x => x.RegisteredAt)
