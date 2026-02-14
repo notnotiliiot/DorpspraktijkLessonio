@@ -1,0 +1,9 @@
+﻿<h3>Tabs</h3>
+
+<div class="flex border-b border-gray-200 space-x-4">
+    @ChildContent
+</div>
+
+@code {
+    [Parameter] public RenderFragment? ChildContent { get; set; }
+}
