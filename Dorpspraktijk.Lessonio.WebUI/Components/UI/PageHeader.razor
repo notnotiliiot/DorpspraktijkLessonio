@@ -1,0 +1,17 @@
+﻿<div class="mb-6 flex items-center justify-between">
+    <h1 class="text-2xl font-semibold text-gray-900">
+        @Title
+    </h1>
+
+    @if (Actions is not null)
+    {
+        <div>
+            @Actions
+        </div>
+    }
+</div>
+
+@code {
+    [Parameter] public string Title { get; set; } = "";
+    [Parameter] public RenderFragment? Actions { get; set; }
+}

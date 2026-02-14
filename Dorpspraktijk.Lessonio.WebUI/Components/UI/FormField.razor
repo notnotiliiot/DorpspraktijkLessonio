@@ -1,0 +1,18 @@
+﻿<div class="space-y-1">
+    <label class="block text-sm font-medium text-gray-700">
+        @Label
+    </label>
+
+    @ChildContent
+
+    @if (!string.IsNullOrWhiteSpace(Error))
+    {
+        <p class="text-sm text-red-600">@Error</p>
+    }
+</div>
+
+@code {
+    [Parameter] public string Label { get; set; } = "";
+    [Parameter] public string? Error { get; set; }
+    [Parameter] public RenderFragment? ChildContent { get; set; }
+}

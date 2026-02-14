@@ -4,13 +4,13 @@
 
 @code {
     [Parameter] public RenderFragment? ChildContent { get; set; }
-    [Parameter] public AlertVariant Variant { get; set; }
+    [Parameter] public AlertVariant Variant { get; set; } = AlertVariant.Info;
 
     private string GetClasses() => Variant switch
     {
-        AlertVariant.Success => "bg-green-50 text-green-800",
-        AlertVariant.Warning => "bg-yellow-50 text-yellow-800",
-        AlertVariant.Error => "bg-red-50 text-red-800",
-        _ => "bg-gray-50 text-gray-800"
+        AlertVariant.Success => "bg-green-50 text-green-800 border border-green-200",
+        AlertVariant.Warning => "bg-yellow-50 text-yellow-800 border border-yellow-200",
+        AlertVariant.Error => "bg-red-50 text-red-800 border border-red-200",
+        _ => "bg-blue-50 text-blue-800 border border-blue-200"
     };
 }
