@@ -1,4 +1,7 @@
-﻿<button class="@GetClasses()" disabled="@Disabled" @onclick="OnClick">
+﻿<button type="button"
+        class="@GetClasses() @Class"
+        disabled="@Disabled"
+        @onclick="OnClick">
     @ChildContent
 </button>
 
@@ -6,12 +9,12 @@
     [Parameter] public RenderFragment? ChildContent { get; set; }
     [Parameter] public EventCallback OnClick { get; set; }
     [Parameter] public bool Disabled { get; set; }
-
+    [Parameter] public string? Class { get; set; }
     [Parameter] public ButtonVariant Variant { get; set; } = ButtonVariant.Primary;
 
     private string GetClasses()
     {
-        var baseClasses = "px-4 py-2 rounded-lg font-medium transition";
+        var baseClasses = "px-4 py-2 rounded-lg font-medium transition duration-150";
 
         var variantClasses = Variant switch
         {

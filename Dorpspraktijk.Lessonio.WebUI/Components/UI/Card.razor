@@ -1,7 +1,8 @@
-﻿<div class="bg-white shadow-sm rounded-xl p-6">
+﻿<div class="bg-white shadow-sm rounded-xl p-6 @Class">
     @ChildContent
 </div>
 
 @code {
     [Parameter] public RenderFragment? ChildContent { get; set; }
+    [Parameter] public string? Class { get; set; }
 }
