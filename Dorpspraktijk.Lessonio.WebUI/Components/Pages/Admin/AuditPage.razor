@@ -1,5 +1,6 @@
 ﻿@page "/admin/audit"
 @using Dorpspraktijk.Lessonio.WebUI.Components.UI
+@inject Application.Services.Admin.IAuditService AuditService
 
 <CustomerLayout>
 
@@ -49,12 +50,34 @@
 
 @code {
 
-    private List<AuditLogVm> Logs = new()
+    private List<AuditLogVm> Logs = new();
+    private bool isLoading = true;
+    private string? errorMessage;
+
+    protected override async Task OnInitializedAsync()
     {
-        new(DateTime.Now.AddMinutes(-30),"Admin","Created Lesson","Yoga Basics","Success"),
-        new(DateTime.Now.AddMinutes(-20),"Trainer","Marked Attendance","Pilates Core","Success"),
-        new(DateTime.Now.AddMinutes(-5),"Customer","Purchase Credits","Transaction","Failed")
-    };
+        isLoading = true;
+        errorMessage = null;
+        try
+        {
+            var dtos = await AuditService.GetAuditLogsAsync();
+            Logs = dtos.Select(dto => new AuditLogVm(
+                dto.Date,
+                dto.User,
+                dto.Action,
+                dto.Entity,
+                dto.Status
+            )).ToList();
+        }
+        catch (Exception ex)
+        {
+            errorMessage = ex.Message;
+        }
+        finally
+        {
+            isLoading = false;
+        }
+    }
 
     private BadgeVariant GetVariant(string status)
         => status switch

@@ -4,6 +4,7 @@ using Microsoft.Extensions.DependencyInjection;
 using Application.Services.Clients;
 using Application.Services.Lessons;
 using Application.Services.MembershipCards;
+using Application.Services.Admin;
 
 public static class DependencyInjection
 {
@@ -13,6 +14,7 @@ public static class DependencyInjection
         services.AddScoped<ILessonService, LessonService>();
         services.AddScoped<IMembershipCardService, MembershipCardService>();
 
+        services.AddScoped<IAuditService, AuditService>();
         return services;
     }
 }
