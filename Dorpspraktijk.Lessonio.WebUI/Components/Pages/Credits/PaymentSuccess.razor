@@ -1,5 +1,38 @@
-﻿<h3>PaymentSuccess</h3>
+﻿@page "/customer/paymentsuccess"
+@using Dorpspraktijk.Lessonio.WebUI.Components.UI
+
+<CustomerLayout>
+
+<div class="max-w-3xl mx-auto px-4 py-16 text-center">
+
+    <Badge Variant="BadgeVariant.Success" Class="mb-4">
+        Payment Successful
+    </Badge>
+
+    <h1 class="text-3xl font-bold mb-4">
+        Thank you for your purchase!
+    </h1>
+
+    <p class="text-gray-600 mb-8">
+        Your credits have been added to your account.
+    </p>
+
+    <div class="space-x-4">
+        <Button Variant="ButtonVariant.Primary"
+                OnClick="@(() => Navigation.NavigateTo("/customer/dashboard"))">
+            Go to Dashboard
+        </Button>
+
+        <Button Variant="ButtonVariant.Secondary"
+                OnClick="@(() => Navigation.NavigateTo("/customer/credithistory"))">
+            View Credit History
+        </Button>
+    </div>
+
+</div>
+
+</CustomerLayout>
 
 @code {
-
+    [Inject] private NavigationManager Navigation { get; set; } = default!;
 }

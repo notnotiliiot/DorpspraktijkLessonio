@@ -1,5 +1,66 @@
-﻿<h3>BuyCredits</h3>
+﻿@page "/customer/buycredits"
+@using Dorpspraktijk.Lessonio.WebUI.Components.UI
+
+<CustomerLayout>
+
+<div class="max-w-5xl mx-auto px-4 py-8">
+
+    <h1 class="text-3xl font-bold mb-6">Buy Credits</h1>
+
+    <div class="grid md:grid-cols-3 gap-6">
+
+        @foreach (var pack in CreditPacks)
+        {
+            <Card>
+                <CardContent Class="pt-6 text-center space-y-4">
+
+                    <h2 class="text-xl font-semibold">
+                        @pack.Credits Credits
+                    </h2>
+
+                    <p class="text-3xl font-bold">
+                        €@pack.Price
+                    </p>
+
+                    @if (pack.Bonus > 0)
+                    {
+                        <Badge Variant="BadgeVariant.Success">
+                            +@pack.Bonus Bonus
+                        </Badge>
+                    }
+
+                    <Button Variant="ButtonVariant.Primary"
+                            Class="w-full"
+                            @onclick="() => Buy(pack)">
+                        Buy Now
+                    </Button>
+
+                </CardContent>
+            </Card>
+        }
+
+    </div>
+
+</div>
+
+</CustomerLayout>
 
 @code {
 
+    private List<CreditPackVm> CreditPacks = new()
+    {
+        new(10, 15, 0),
+        new(25, 35, 2),
+        new(50, 65, 5)
+    };
+
+    private void Buy(CreditPackVm pack)
+    {
+        // UI phase only → simulate payment
+        Navigation.NavigateTo("/customer/paymentsuccess");
+    }
+
+    [Inject] private NavigationManager Navigation { get; set; } = default!;
+
+    public record CreditPackVm(int Credits, decimal Price, int Bonus);
 }

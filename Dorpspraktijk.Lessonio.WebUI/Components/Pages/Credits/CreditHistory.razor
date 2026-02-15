@@ -1,5 +1,73 @@
-﻿<h3>CreditHistory</h3>
+﻿@page "/customer/credithistory"
+@using Dorpspraktijk.Lessonio.WebUI.Components.UI
+
+<CustomerLayout>
+
+<div class="max-w-6xl mx-auto px-4 py-8">
+
+    <h1 class="text-3xl font-bold mb-6">Credit History</h1>
+
+    <Card>
+        <CardContent Class="pt-6">
+
+            <Table>
+                <thead>
+                    <tr class="border-b text-left">
+                        <th class="py-2">Date</th>
+                        <th>Description</th>
+                        <th>Type</th>
+                        <th>Amount</th>
+                        <th>Balance</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @foreach (var tx in Transactions)
+                    {
+                        <tr class="border-b">
+                            <td class="py-3">@tx.Date.ToShortDateString()</td>
+                            <td>@tx.Description</td>
+                            <td>
+                                <Badge Variant="@GetVariant(tx.Type)">
+                                    @tx.Type
+                                </Badge>
+                            </td>
+                            <td class="@(tx.Amount > 0 ? "text-green-600" : "text-red-600")">
+                                @(tx.Amount > 0 ? "+" : "")@tx.Amount
+                            </td>
+                            <td>@tx.Balance</td>
+                        </tr>
+                    }
+                </tbody>
+            </Table>
+
+        </CardContent>
+    </Card>
+
+</div>
+
+</CustomerLayout>
 
 @code {
 
+    private List<TransactionVm> Transactions = new()
+    {
+        new(DateTime.Today.AddDays(-10),"Purchased credits","Purchase",25,40),
+        new(DateTime.Today.AddDays(-7),"Pilates Core","Deduction",-3,37),
+        new(DateTime.Today.AddDays(-2),"Yoga Flow","Deduction",-2,35)
+    };
+
+    private BadgeVariant GetVariant(string type)
+        => type switch
+        {
+            "Purchase" => BadgeVariant.Success,
+            "Deduction" => BadgeVariant.Danger,
+            _ => BadgeVariant.Info
+        };
+
+    public record TransactionVm(
+        DateTime Date,
+        string Description,
+        string Type,
+        int Amount,
+        int Balance);
 }
