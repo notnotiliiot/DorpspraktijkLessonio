@@ -15,7 +15,7 @@
         <CardContent Class="pt-6 space-y-6">
 
             <FormField Label="Title">
-                <TextInput @bind-Value="Lesson.Title" @bind-Value:event="oninput" />
+                <TextInput @bind-Value="Lesson.Title" />
             </FormField>
 
             <FormField Label="Description">
@@ -34,11 +34,11 @@
                 </FormField>
 
                 <FormField Label="Duration (minutes)">
-                    <input type="number" class="w-full border rounded p-2" @bind-value="Lesson.Duration" @bind-value:event="oninput" />
+                    <input type="number" class="w-full border rounded p-2" @bind-value="Lesson.Duration" />
                 </FormField>
 
                 <FormField Label="Max Participants">
-                    <input type="number" class="w-full border rounded p-2" @bind-value="Lesson.MaxParticipants" @bind-value:event="oninput" />
+                    <input type="number" class="w-full border rounded p-2" @bind-value="Lesson.MaxParticipants" />
                 </FormField>
 
             </div>

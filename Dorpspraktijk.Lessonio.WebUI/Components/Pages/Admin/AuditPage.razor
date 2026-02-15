@@ -1,5 +1,73 @@
-﻿<h3>AuditPage</h3>
+﻿@page "/admin/audit"
+@using Dorpspraktijk.Lessonio.WebUI.Components.UI
+
+<CustomerLayout>
+
+<div class="max-w-6xl mx-auto px-4 py-8">
+
+    <h1 class="text-3xl font-bold mb-6">
+        Audit Log
+    </h1>
+
+    <Card>
+        <CardContent Class="pt-6">
+
+            <Table>
+                <thead>
+                    <tr class="border-b text-left">
+                        <th class="py-2">Date</th>
+                        <th>User</th>
+                        <th>Action</th>
+                        <th>Entity</th>
+                        <th>Status</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @foreach (var log in Logs)
+                    {
+                        <tr class="border-b">
+                            <td class="py-3">@log.Date.ToString("g")</td>
+                            <td>@log.User</td>
+                            <td>@log.Action</td>
+                            <td>@log.Entity</td>
+                            <td>
+                                <Badge Variant="@GetVariant(log.Status)">
+                                    @log.Status
+                                </Badge>
+                            </td>
+                        </tr>
+                    }
+                </tbody>
+            </Table>
+
+        </CardContent>
+    </Card>
+
+</div>
+
+</CustomerLayout>
 
 @code {
 
+    private List<AuditLogVm> Logs = new()
+    {
+        new(DateTime.Now.AddMinutes(-30),"Admin","Created Lesson","Yoga Basics","Success"),
+        new(DateTime.Now.AddMinutes(-20),"Trainer","Marked Attendance","Pilates Core","Success"),
+        new(DateTime.Now.AddMinutes(-5),"Customer","Purchase Credits","Transaction","Failed")
+    };
+
+    private BadgeVariant GetVariant(string status)
+        => status switch
+        {
+            "Success" => BadgeVariant.Success,
+            "Failed" => BadgeVariant.Danger,
+            _ => BadgeVariant.Info
+        };
+
+    public record AuditLogVm(
+        DateTime Date,
+        string User,
+        string Action,
+        string Entity,
+        string Status);
 }

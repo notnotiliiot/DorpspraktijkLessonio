@@ -1,5 +1,76 @@
-﻿<h3>ProfilePage</h3>
+﻿@page "/shared/profile"
+@using Dorpspraktijk.Lessonio.WebUI.Components.UI
+
+<CustomerLayout>
+
+<div class="max-w-4xl mx-auto px-4 py-8">
+
+    <h1 class="text-3xl font-bold mb-6">
+        My Profile
+    </h1>
+
+    <Card>
+        <CardContent Class="pt-6 space-y-6">
+
+            <div class="grid md:grid-cols-2 gap-6">
+
+
+                <FormField Label="Full Name">
+                    <TextInput @bind-Value="Profile.Name" />
+                </FormField>
+
+                <FormField Label="Email">
+                    <TextInput @bind-Value="Profile.Email" />
+                </FormField>
+
+                <FormField Label="Phone">
+                    <TextInput @bind-Value="Profile.Phone" />
+                </FormField>
+
+                <FormField Label="Role">
+                    <TextInput Value="@Profile.Role" Disabled="true" />
+                </FormField>
+
+            </div>
+
+            <div class="flex justify-end gap-4 pt-4 border-t">
+                <Button Variant="ButtonVariant.Secondary">
+                    Cancel
+                </Button>
+
+                <Button Variant="ButtonVariant.Primary"
+                        @onclick="Save">
+                    Save Changes
+                </Button>
+            </div>
+
+        </CardContent>
+    </Card>
+
+</div>
+
+</CustomerLayout>
 
 @code {
 
+    private ProfileVm Profile = new()
+    {
+        Name = "Jan De Vries",
+        Email = "jan@example.com",
+        Phone = "+32 470 00 00 00",
+        Role = "Customer"
+    };
+
+    private void Save()
+    {
+        // UI phase only
+    }
+
+    public class ProfileVm
+    {
+        public string Name { get; set; } = "";
+        public string Email { get; set; } = "";
+        public string Phone { get; set; } = "";
+        public string Role { get; set; } = "";
+    }
 }
