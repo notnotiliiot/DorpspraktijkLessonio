@@ -1,20 +1,64 @@
-﻿@page "/customer/dashboard"
+﻿
+@page "/customer/dashboard"
 @layout Dorpspraktijk.Lessonio.WebUI.Components.Layout.CustomerLayout
 @using Dorpspraktijk.Lessonio.WebUI.Components.UI
+@inject Application.Services.MembershipCards.IMembershipCardService MembershipCardService
+@inject Application.Services.Lessons.ILessonService LessonService
+@inject Application.Services.Clients.IClientService ClientService
 
 <PageHeader Title="Customer Dashboard"
             Subtitle="Overview of your lessons and credits" />
 
-<div class="space-y-8">
+@code {
+    private int? availableCredits;
+    private List<Application.Dtos.LessonDto>? upcomingLessons;
+    private bool isLoading = true;
+    private string? errorMessage;
 
-    <!-- Credit Balance -->
+    protected override async Task OnInitializedAsync()
+    {
+        isLoading = true;
+        errorMessage = null;
+        try
+        {
+            // TODO: Replace with actual clientId from authentication context
+            var clientId = Guid.Empty;
+
+            var cards = await MembershipCardService.GetMembershipCardsByClientAsync(clientId);
+            availableCredits = cards?.FirstOrDefault()?.RemainingCredits;
+
+            var allLessons = await LessonService.GetAllLessonsAsync();
+            upcomingLessons = allLessons?.Where(l => l.StartTime > DateTime.Now).OrderBy(l => l.StartTime).Take(3).ToList();
+        }
+        catch (Exception ex)
+        {
+            errorMessage = ex.Message;
+        }
+        finally
+        {
+            isLoading = false;
+        }
+    }
+}
+
+<div class="space-y-8">
     <Card>
         <div class="flex items-center justify-between">
             <div>
                 <p class="text-sm text-gray-500">Available Credits</p>
-                <p class="text-4xl font-bold text-gray-900">33</p>
+                @if (isLoading)
+                {
+                    <p class="text-4xl font-bold text-gray-900">Loading...</p>
+                }
+                else if (errorMessage != null)
+                {
+                    <p class="text-4xl font-bold text-red-600">@errorMessage</p>
+                }
+                else
+                {
+                    <p class="text-4xl font-bold text-gray-900">@availableCredits</p>
+                }
             </div>
-
             <NavLink href="/customer/buy-credits">
                 <Button Variant="ButtonVariant.Primary">
                     Buy Credits
@@ -24,26 +68,40 @@
     </Card>
 
     <div class="grid lg:grid-cols-2 gap-8">
-
-        <!-- Upcoming Lessons -->
         <Card>
             <h3 class="text-lg font-semibold mb-4">Upcoming Lessons</h3>
-
             <div class="space-y-4">
-                <div class="border rounded-lg p-4">
-                    <div class="flex justify-between">
-                        <div>
-                            <p class="font-semibold">Pilates Core</p>
-                            <p class="text-sm text-gray-500">
-                                Monday, Feb 16 at 11:00
-                            </p>
+                @if (isLoading)
+                {
+                    <p>Loading...</p>
+                }
+                else if (errorMessage != null)
+                {
+                    <p class="text-red-600">@errorMessage</p>
+                }
+                else if (upcomingLessons == null || !upcomingLessons.Any())
+                {
+                    <p>No upcoming lessons.</p>
+                }
+                else
+                {
+                    @foreach (var lesson in upcomingLessons)
+                    {
+                        <div class="border rounded-lg p-4">
+                            <div class="flex justify-between">
+                                <div>
+                                    <p class="font-semibold">@lesson.Title</p>
+                                    <p class="text-sm text-gray-500">
+                                        @lesson.StartTime.ToString("dddd, MMM dd at HH:mm")
+                                    </p>
+                                </div>
+                                <Badge Variant="BadgeVariant.Warning">
+                                    Reserved
+                                </Badge>
+                            </div>
                         </div>
-                        <Badge Variant="BadgeVariant.Warning">
-                            Reserved
-                        </Badge>
-                    </div>
-                </div>
-
+                    }
+                }
                 <NavLink href="/customer/registrations">
                     <Button Variant="ButtonVariant.Secondary"
                             Class="w-full mt-4">
@@ -53,25 +111,11 @@
             </div>
         </Card>
 
-        <!-- Recent Activity -->
+        <!-- Recent Activity placeholder, can be implemented with CreditTransactionService if needed -->
         <Card>
             <h3 class="text-lg font-semibold mb-4">Recent Activity</h3>
-
             <div class="space-y-4">
-                <div class="border rounded-lg p-4">
-                    <div class="flex justify-between">
-                        <div>
-                            <p class="font-semibold">Badminton Doubles</p>
-                            <p class="text-sm text-gray-500">
-                                February 10, 2026
-                            </p>
-                        </div>
-                        <Badge Variant="BadgeVariant.Success">
-                            Attended
-                        </Badge>
-                    </div>
-                </div>
-
+                <p>Coming soon: real activity integration.</p>
                 <NavLink href="/customer/credits">
                     <Button Variant="ButtonVariant.Secondary"
                             Class="w-full mt-4">
@@ -80,7 +124,5 @@
                 </NavLink>
             </div>
         </Card>
-
     </div>
-
 </div>
