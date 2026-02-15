@@ -10,4 +10,6 @@ public interface ILessonService
 
     // Commands
     Task RegisterClientAsync(Guid lessonId, Guid clientId);
+    Task<Guid> CreateLessonAsync(LessonDto lesson);
+    Task UpdateLessonAsync(LessonDto lesson);
 }

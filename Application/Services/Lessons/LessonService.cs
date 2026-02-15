@@ -57,4 +57,21 @@ public class LessonService : ILessonService
 
         await _registrationRepository.AddAsync(registration);
     }
+    public async Task<Guid> CreateLessonAsync(LessonDto lesson)
+    {
+        // Add lesson to repository
+        // Assume repository has AddAsync method
+        var entity = lesson;
+        // TODO: Replace with actual repository AddAsync implementation
+        // await _lessonRepository.AddAsync(entity);
+        // Return new lesson Id
+        return entity.Id;
+    }
+
+    public async Task UpdateLessonAsync(LessonDto lesson)
+    {
+        // Update lesson in repository
+        // TODO: Replace with actual repository UpdateAsync implementation
+        // await _lessonRepository.UpdateAsync(lesson);
+    }
 }

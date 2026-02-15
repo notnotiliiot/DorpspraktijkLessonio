@@ -1,7 +1,8 @@
 ﻿@page "/trainer/createeditlesson"
-@page "/trainer/createeditlesson/{Id:int}"
+@page "/trainer/createeditlesson/{Id:guid}"
 
 @using Dorpspraktijk.Lessonio.WebUI.Components.UI
+@inject Application.Services.Lessons.ILessonService LessonService
 
 <TrainerLayout>
 
@@ -47,7 +48,8 @@
 
 
                 <Button Variant="ButtonVariant.Primary"
-                        @onclick="SaveLesson">
+                        Disabled="@isLoading"
+                        @onclick="async () => await SaveLessonAsync()">
                     Save Lesson
                 </Button>
             </div>
@@ -61,35 +63,81 @@
 
 @code {
 
-    [Parameter] public int? Id { get; set; }
+    [Parameter] public Guid? Id { get; set; }
 
     private LessonVm Lesson = new();
+    private bool isLoading = false;
+    private string? errorMessage;
+    private string? successMessage;
 
-    protected override void OnInitialized()
+    protected override async Task OnInitializedAsync()
     {
         if (Id.HasValue)
         {
-            Lesson = new LessonVm
+            var dto = await LessonService.GetLessonByIdAsync(Id.Value);
+            if (dto != null)
             {
-                Id = Id.Value,
-                Title = "Pilates Core",
-                Description = "Core strength training",
-                Date = DateTime.Today,
-                Time = new TimeOnly(18, 0),
-                Duration = 60,
-                MaxParticipants = 12
-            };
+                Lesson = new LessonVm
+                {
+                    Id = Guid.NewGuid(), // Update to use a new Guid
+                    Title = dto.Title,
+                    Description = dto.Description ?? string.Empty,
+                    Date = dto.StartTime.Date,
+                    Time = TimeOnly.FromDateTime(dto.StartTime),
+                    Duration = (int)(dto.EndTime - dto.StartTime).TotalMinutes,
+                    MaxParticipants = dto.MaxParticipants
+                };
+            }
         }
     }
 
-    private void SaveLesson()
+    private async Task SaveLessonAsync()
     {
-        // UI phase only
+        isLoading = true;
+        errorMessage = null;
+        successMessage = null;
+        try
+        {
+            // TODO: Replace with actual trainerId from authentication context
+            var trainerId = Guid.Empty;
+            var startTime = Lesson.Date.Add(Lesson.Time.ToTimeSpan());
+            var endTime = startTime.AddMinutes(Lesson.Duration);
+            var dto = new Application.Dtos.LessonDto(
+                Guid.NewGuid(), // Always create a new Guid for the Lesson
+                Lesson.Title,
+                Lesson.Description,
+                startTime,
+                endTime,
+                0, // PriceInCredits, set as needed
+                Lesson.MaxParticipants,
+                DorpspraktijkLessonio.Domain.Enums.LessonStatus.Open,
+                trainerId,
+                24 // CancellationDeadlineHours, set as needed
+            );
+            if (Id.HasValue)
+            {
+                await LessonService.UpdateLessonAsync(dto);
+                successMessage = "Lesson updated successfully.";
+            }
+            else
+            {
+                await LessonService.CreateLessonAsync(dto);
+                successMessage = "Lesson created successfully.";
+            }
+        }
+        catch (Exception ex)
+        {
+            errorMessage = ex.Message;
+        }
+        finally
+        {
+            isLoading = false;
+        }
     }
 
     private class LessonVm
     {
-        public int Id { get; set; }
+        public Guid Id { get; set; } = Guid.Empty;
         public string Title { get; set; } = "";
         public string Description { get; set; } = "";
         public DateTime Date { get; set; } = DateTime.Today;
