@@ -1,5 +1,6 @@
 ﻿@page "/customer/credithistory"
 @using Dorpspraktijk.Lessonio.WebUI.Components.UI
+@inject Application.Abstractions.ICreditTransactionService CreditTransactionService
 
 <CustomerLayout>
 
@@ -49,12 +50,40 @@
 
 @code {
 
-    private List<TransactionVm> Transactions = new()
+    private List<TransactionVm> Transactions = new();
+    private bool isLoading = true;
+    private string? errorMessage;
+
+    protected override async Task OnInitializedAsync()
     {
-        new(DateTime.Today.AddDays(-10),"Purchased credits","Purchase",25,40),
-        new(DateTime.Today.AddDays(-7),"Pilates Core","Deduction",-3,37),
-        new(DateTime.Today.AddDays(-2),"Yoga Flow","Deduction",-2,35)
-    };
+        isLoading = true;
+        errorMessage = null;
+        try
+        {
+            // TODO: Replace with actual clientId from authentication context
+            var clientId = Guid.Empty;
+            var dtos = await CreditTransactionService.GetClientTransactionsAsync(clientId);
+            int runningBalance = 0;
+            Transactions = dtos.OrderBy(t => t.CreatedAt)
+                .Select(dto => {
+                    runningBalance += dto.Amount;
+                    return new TransactionVm(
+                        dto.CreatedAt,
+                        dto.Description,
+                        dto.Type.ToString(),
+                        dto.Amount,
+                        runningBalance);
+                }).ToList();
+        }
+        catch (Exception ex)
+        {
+            errorMessage = ex.Message;
+        }
+        finally
+        {
+            isLoading = false;
+        }
+    }
 
     private BadgeVariant GetVariant(string type)
         => type switch
