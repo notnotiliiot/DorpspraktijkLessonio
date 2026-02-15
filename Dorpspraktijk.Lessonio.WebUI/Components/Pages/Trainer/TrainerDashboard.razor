@@ -2,6 +2,7 @@
 @using Dorpspraktijk.Lessonio.WebUI.Components.UI
 @using Dorpspraktijk.Lessonio.WebUI.Components.ViewModels
 @layout Dorpspraktijk.Lessonio.WebUI.Components.Layout.TrainerLayout
+@inject Application.Services.Lessons.ILessonService LessonService
 
 <PageHeader Title="Welcome back, Emma Johnson" />
 
@@ -56,19 +57,45 @@
 @code {
     [Inject] NavigationManager Navigation { get; set; } = default!;
 
-    private List<TrainerLessonVm> Lessons = new()
-    {
-        new(1,"Pilates Core","Core strength and flexibility",DateTime.Today.AddDays(2),"18:00",60,20,15,"open",new()),
-        new(2,"Yoga Flow","Relax and stretch",DateTime.Today.AddDays(5),"19:30",45,15,12,"open",new()),
-        new(3,"HIIT Express","High intensity interval training",DateTime.Today.AddDays(1),"09:00",30,18,18,"full",new()),
-        new(4,"Strength Training","Build muscle",DateTime.Today.AddDays(7),"17:00",50,20,20,"closed",new())
-    };
-
+    private List<TrainerLessonVm> Lessons = new();
     private List<TrainerLessonVm> UpcomingLessons =>
         Lessons.Where(l => l.Date >= DateTime.Today).OrderBy(l => l.Date).ToList();
+    private int TotalParticipants => Lessons.Sum(l => l.RegistrationCount);
+    private bool isLoading = true;
+    private string? errorMessage;
 
-    private int TotalParticipants =>
-        Lessons.Sum(l => l.RegistrationCount);
+    protected override async Task OnInitializedAsync()
+    {
+        isLoading = true;
+        errorMessage = null;
+        try
+        {
+            // TODO: Replace with actual trainerId from authentication context
+            var trainerId = Guid.Empty;
+            var dtos = await LessonService.GetAllLessonsAsync();
+            Lessons = dtos.Where(dto => dto.TrainerId == trainerId)
+                .Select(dto => new TrainerLessonVm(
+                    1, // Replace with actual int id if needed
+                    dto.Title,
+                    dto.Description ?? string.Empty,
+                    dto.StartTime.Date,
+                    dto.StartTime.ToString("HH:mm"),
+                    (int)(dto.EndTime - dto.StartTime).TotalMinutes,
+                    dto.MaxParticipants,
+                    0, // RegistrationCount, replace if available
+                    dto.Status.ToString().ToLower(),
+                    new List<TrainerParticipantVm>()
+                )).ToList();
+        }
+        catch (Exception ex)
+        {
+            errorMessage = ex.Message;
+        }
+        finally
+        {
+            isLoading = false;
+        }
+    }
 
     private string GetStatusBadgeClass(string status) =>
         status switch
