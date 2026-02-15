@@ -1,6 +1,7 @@
 ﻿@page "/customer/lessons"
 @using Dorpspraktijk.Lessonio.WebUI.Components.UI
 @inject NavigationManager Navigation
+@inject Application.Services.Lessons.ILessonService LessonService
 
 <CustomerLayout>
 
@@ -130,16 +131,41 @@
     private string TrainerFilter { get; set; } = "all";
 
     // -----------------------------
-    // MOCK DATA (UI phase only)
+    // REAL DATA
     // -----------------------------
 
-    private List<LessonVm> Lessons = new()
+    private List<LessonVm> Lessons = new();
+    private bool isLoading = true;
+    private string? errorMessage;
+
+    protected override async Task OnInitializedAsync()
     {
-        new(1,"Pilates Core","Emma Johnson","open",3,20,12,DateTime.Today.AddDays(3),"18:00"),
-        new(2,"Yoga Flow","Sophie Adams","open",2,15,15,DateTime.Today.AddDays(1),"19:30"),
-        new(3,"Strength Training","Mark Peters","closed",4,18,18,DateTime.Today.AddDays(5),"17:00"),
-        new(4,"HIIT Express","Emma Johnson","full",3,20,20,DateTime.Today.AddDays(2),"09:00"),
-    };
+        isLoading = true;
+        errorMessage = null;
+        try
+        {
+            var lessonDtos = await LessonService.GetAllLessonsAsync();
+            Lessons = lessonDtos.Select(dto => new LessonVm(
+                (int)(dto.Id.GetHashCode()), // Use hash for demo, replace with actual int if needed
+                dto.Title,
+                "Trainer", // Replace with actual trainer name lookup if available
+                dto.Status.ToString().ToLower(),
+                dto.PriceInCredits,
+                dto.MaxParticipants,
+                0, // RegistrationCount, replace if available
+                dto.StartTime.Date,
+                dto.StartTime.ToString("HH:mm")
+            )).ToList();
+        }
+        catch (Exception ex)
+        {
+            errorMessage = ex.Message;
+        }
+        finally
+        {
+            isLoading = false;
+        }
+    }
 
     // -----------------------------
     // DERIVED DATA
