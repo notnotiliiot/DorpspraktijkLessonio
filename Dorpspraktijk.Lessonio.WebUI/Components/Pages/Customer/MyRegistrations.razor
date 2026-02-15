@@ -1,6 +1,7 @@
 ﻿@page "/customer/registrations"
 @using Dorpspraktijk.Lessonio.WebUI.Components.UI
 @using Dorpspraktijk.Lessonio.WebUI.Components.ViewModels
+@inject Application.Services.Lessons.ILessonRegistrationService LessonRegistrationService
 
 <CustomerLayout>
 
@@ -87,16 +88,57 @@
     private const string UpcomingTab = "upcoming";
     private const string PastTab = "past";
 
+
     // ----------------------------
-    // MOCK DATA (UI phase only)
+    // REAL DATA
     // ----------------------------
 
-    private List<RegistrationVm> Registrations = new()
+    private List<RegistrationVm> Registrations = new();
+    private bool isLoading = true;
+    private string? errorMessage;
+
+    protected override async Task OnInitializedAsync()
     {
-        new(1,"Pilates Core","Emma Johnson",DateTime.Today.AddDays(2),"18:00",3,"registered","reserved"),
-        new(2,"Yoga Flow","Sophie Adams",DateTime.Today.AddDays(-5),"19:30",2,"attended","deducted"),
-        new(3,"HIIT Express","Emma Johnson",DateTime.Today.AddDays(-10),"09:00",3,"no-show","released")
-    };
+        isLoading = true;
+        errorMessage = null;
+        try
+        {
+            // TODO: Replace with actual clientId from authentication context
+            var clientId = Guid.Empty;
+            var dtos = await LessonRegistrationService.GetRegistrationsByClientAsync(clientId);
+            Registrations = dtos.Select(dto => new RegistrationVm(
+                1, // Replace with actual int id if needed
+                "Lesson Title", // Replace with actual lesson title lookup if needed
+                "Trainer", // Replace with actual trainer name lookup if needed
+                dto.RegisteredAt.Date,
+                dto.RegisteredAt.ToString("HH:mm"),
+                dto.CreditsReserved,
+                dto.Status.ToString().ToLower(),
+                GetCreditState(dto)
+            )).ToList();
+        }
+        catch (Exception ex)
+        {
+            errorMessage = ex.Message;
+        }
+        finally
+        {
+            isLoading = false;
+        }
+    }
+
+    private string GetCreditState(Application.Dtos.LessonRegistrationDto dto)
+    {
+        // Map registration status to credit state
+        return dto.Status switch
+        {
+            DorpspraktijkLessonio.Domain.Enums.RegistrationStatus.Registered => "reserved",
+            DorpspraktijkLessonio.Domain.Enums.RegistrationStatus.Confirmed => "deducted",
+            DorpspraktijkLessonio.Domain.Enums.RegistrationStatus.NoShow => "released",
+            _ => "released"
+        };
+    }
+
 
     private List<RegistrationVm> UpcomingRegistrations =>
         Registrations

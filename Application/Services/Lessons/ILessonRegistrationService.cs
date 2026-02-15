@@ -10,4 +10,5 @@ public interface ILessonRegistrationService
     Task MarkNoShowAsync(Guid registrationId);
     Task CancelRegistrationAsync(Guid registrationId, Guid clientId);
     Task<IReadOnlyCollection<LessonRegistrationDto>> GetLessonRegistrationsAsync(Guid lessonId);
+    Task<IReadOnlyCollection<LessonRegistrationDto>> GetRegistrationsByClientAsync(Guid clientId);
 }

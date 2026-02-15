@@ -104,7 +104,7 @@
                             </span>
 
                             <Button Variant="ButtonVariant.Secondary"
-                                    OnClick="@(() => Navigation.NavigateTo($"/customer/lessons/{lesson.Id}"))">
+                                    OnClick="@(() => Navigation.NavigateTo($"/customer/lessons/{lesson.Id.ToString()}"))">
                                 View Details
                             </Button>
                         </div>

@@ -1,4 +1,4 @@
-﻿@page "/customer/lessons/{Id:int}"
+﻿@page "/customer/lessons/{Id:guid}"
 @using Dorpspraktijk.Lessonio.WebUI.Components.UI
 @inject NavigationManager Navigation
 @inject Application.Services.Lessons.ILessonService LessonService
@@ -182,7 +182,7 @@
 @code {
 
     [Parameter]
-    public int Id { get; set; }
+    public Guid Id { get; set; }
 
     // --- Real Data ---
     private Application.Dtos.LessonDto? lessonDto;
@@ -196,7 +196,7 @@
         errorMessage = null;
         try
         {
-            lessonDto = await LessonService.GetLessonByIdAsync(new Guid(Id));
+            lessonDto = await LessonService.GetLessonByIdAsync(Id);
             // TODO: Replace with actual clientId from authentication context
             var clientId = Guid.Empty;
             var cards = await MembershipCardService.GetMembershipCardsByClientAsync(clientId);

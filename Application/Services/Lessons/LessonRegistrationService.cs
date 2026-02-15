@@ -145,4 +145,11 @@ public class LessonRegistrationService : ILessonRegistrationService
 
     public Task<IReadOnlyCollection<LessonRegistrationDto>> GetLessonRegistrationsAsync(Guid lessonId)
         => _registrationRepository.GetByLessonIdAsync(lessonId);
+
+    public async Task<IReadOnlyCollection<LessonRegistrationDto>> GetRegistrationsByClientAsync(Guid clientId)
+    {
+        // Assuming repository has GetAllAsync, filter by clientId
+        var all = await _registrationRepository.GetAllAsync();
+        return all.Where(r => r.ClientId == clientId).ToList();
+    }
 }

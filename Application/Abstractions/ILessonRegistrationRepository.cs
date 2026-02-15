@@ -9,6 +9,7 @@ public interface ILessonRegistrationRepository
     Task AddAsync(LessonRegistrationDto registration);
     Task<int> CountByLessonAsync(Guid lessonId);
     Task<IReadOnlyCollection<LessonRegistrationDto>> GetByLessonIdAsync(Guid lessonId);
+    Task<IReadOnlyCollection<LessonRegistrationDto>> GetAllAsync();
     Task<LessonRegistrationDto?> GetByIdAsync(Guid registrationId);
     Task UpdateAsync(LessonRegistrationDto registration);
 }

@@ -90,4 +90,20 @@ public class LessonRegistrationRepository : ILessonRegistrationRepository
         // update other fields if needed
         await _context.SaveChangesAsync();
     }
+    public async Task<IReadOnlyCollection<LessonRegistrationDto>> GetAllAsync()
+    {
+        return await _context.LessonRegistrations
+            .Select(r => new LessonRegistrationDto(
+                r.Id,
+                r.LessonId,
+                r.ClientId,
+                r.MembershipCardId,
+                r.RegisteredAt,
+                r.Status,
+                r.AttendanceConfirmedAt,
+                r.ConfirmedByTrainerId,
+                r.CreditsReserved
+            ))
+            .ToListAsync();
+    }
 }
