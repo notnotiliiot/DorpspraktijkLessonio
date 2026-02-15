@@ -1,5 +1,6 @@
 ﻿@page "/shared/profile"
 @using Dorpspraktijk.Lessonio.WebUI.Components.UI
+@inject Application.Services.Auth.IAuthService AuthService
 
 <CustomerLayout>
 
@@ -39,7 +40,8 @@
                 </Button>
 
                 <Button Variant="ButtonVariant.Primary"
-                        @onclick="Save">
+                        Disabled="@isLoading"
+                        @onclick="async () => await SaveAsync()">
                     Save Changes
                 </Button>
             </div>
@@ -53,17 +55,65 @@
 
 @code {
 
-    private ProfileVm Profile = new()
-    {
-        Name = "Jan De Vries",
-        Email = "jan@example.com",
-        Phone = "+32 470 00 00 00",
-        Role = "Customer"
-    };
+    private ProfileVm Profile = new();
+    private bool isLoading = true;
+    private string? errorMessage;
+    private string? successMessage;
 
-    private void Save()
+    protected override async Task OnInitializedAsync()
     {
-        // UI phase only
+        isLoading = true;
+        errorMessage = null;
+        try
+        {
+            // TODO: Replace with actual email from authentication context
+            var email = "jan@example.com";
+            var dto = await AuthService.GetProfileAsync(email);
+            if (dto != null)
+            {
+                Profile = new ProfileVm
+                {
+                    Name = dto.Name,
+                    Email = dto.Email,
+                    Phone = dto.Phone,
+                    Role = dto.Role
+                };
+            }
+        }
+        catch (Exception ex)
+        {
+            errorMessage = ex.Message;
+        }
+        finally
+        {
+            isLoading = false;
+        }
+    }
+
+    private async Task SaveAsync()
+    {
+        isLoading = true;
+        errorMessage = null;
+        successMessage = null;
+        try
+        {
+            var dto = new Application.Dtos.ProfileDto(
+                Profile.Name,
+                Profile.Email,
+                Profile.Phone,
+                Profile.Role
+            );
+            await AuthService.UpdateProfileAsync(dto);
+            successMessage = "Profile updated successfully.";
+        }
+        catch (Exception ex)
+        {
+            errorMessage = ex.Message;
+        }
+        finally
+        {
+            isLoading = false;
+        }
     }
 
     public class ProfileVm
