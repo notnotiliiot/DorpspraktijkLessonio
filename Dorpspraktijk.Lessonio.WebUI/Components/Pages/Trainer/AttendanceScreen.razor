@@ -1,5 +1,6 @@
-﻿@page "/trainer/attendancescreen/{Id:int}"
+﻿@page "/trainer/attendancescreen/{Id:guid}"
 @using Dorpspraktijk.Lessonio.WebUI.Components.UI
+@inject Application.Services.Lessons.ILessonRegistrationService LessonRegistrationService
 
 <TrainerLayout>
 
@@ -66,30 +67,66 @@
 
 @code {
 
-    [Parameter] public int Id { get; set; }
+    [Parameter] public Guid Id { get; set; }
 
     private TrainerLessonVm? Lesson;
-
     private List<TrainerParticipantVm> Participants = new();
+    private bool isLoading = true;
+    private string? errorMessage;
 
-    protected override void OnInitialized()
+    protected override async Task OnInitializedAsync()
     {
-        // Mock lesson
-        Lesson = new TrainerLessonVm(Id, "Pilates Core", DateTime.Today, "18:00");
-
-        Participants = new()
+        isLoading = true;
+        errorMessage = null;
+        try
         {
-            new(1,"Jan De Vries","jan@email.com","Registered"),
-            new(2,"Sophie Adams","sophie@email.com","Registered"),
-            new(3,"Tom Jacobs","tom@email.com","Registered")
-        };
+            // TODO: Replace with actual lesson title lookup if needed
+            Lesson = new TrainerLessonVm(0, "Lesson Title", DateTime.Today, "18:00");
+            var dtos = await LessonRegistrationService.GetLessonRegistrationsAsync(Id);
+            Participants = dtos.Select(dto => new TrainerParticipantVm(
+                0, // Replace with actual int id if needed
+                "Participant Name", // Replace with actual name lookup if needed
+                "email@email.com", // Replace with actual email lookup if needed
+                dto.Status.ToString()
+            )).ToList();
+        }
+        catch (Exception ex)
+        {
+            errorMessage = ex.Message;
+        }
+        finally
+        {
+            isLoading = false;
+        }
     }
 
-    private void MarkAttended(TrainerParticipantVm p)
-        => p.Status = "Attended";
+    private async Task MarkAttended(TrainerParticipantVm p)
+    {
+        try
+        {
+            // TODO: Replace with actual trainerId from authentication context
+            var trainerId = Guid.Empty;
+            await LessonRegistrationService.ConfirmAttendanceAsync(new Guid(), trainerId); // Replace with actual registrationId
+            p.Status = "Attended";
+        }
+        catch (Exception ex)
+        {
+            errorMessage = ex.Message;
+        }
+    }
 
-    private void MarkNoShow(TrainerParticipantVm p)
-        => p.Status = "No-show";
+    private async Task MarkNoShow(TrainerParticipantVm p)
+    {
+        try
+        {
+            await LessonRegistrationService.MarkNoShowAsync(new Guid()); // Replace with actual registrationId
+            p.Status = "No-show";
+        }
+        catch (Exception ex)
+        {
+            errorMessage = ex.Message;
+        }
+    }
 
     private BadgeVariant GetStatusVariant(string status)
         => status switch
