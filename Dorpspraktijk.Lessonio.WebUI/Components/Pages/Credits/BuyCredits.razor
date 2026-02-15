@@ -1,5 +1,6 @@
 ﻿@page "/customer/buycredits"
 @using Dorpspraktijk.Lessonio.WebUI.Components.UI
+@inject Application.Services.MembershipCards.IMembershipCardService MembershipCardService
 
 <CustomerLayout>
 
@@ -31,7 +32,8 @@
 
                     <Button Variant="ButtonVariant.Primary"
                             Class="w-full"
-                            @onclick="() => Buy(pack)">
+                            Disabled="@isLoading"
+                            @onclick="async () => await BuyAsync(pack)">
                         Buy Now
                     </Button>
 
@@ -54,10 +56,35 @@
         new(50, 65, 5)
     };
 
-    private void Buy(CreditPackVm pack)
+    private bool isLoading = false;
+    private string? errorMessage;
+    private string? successMessage;
+
+    private async Task BuyAsync(CreditPackVm pack)
     {
-        // UI phase only → simulate payment
-        Navigation.NavigateTo("/customer/paymentsuccess");
+        isLoading = true;
+        errorMessage = null;
+        successMessage = null;
+        try
+        {
+            // TODO: Replace with actual clientId from authentication context
+            var clientId = Guid.Empty;
+            await MembershipCardService.PurchaseMembershipCardAsync(
+                clientId,
+                $"{pack.Credits} Credits Pack",
+                pack.Credits + pack.Bonus,
+                null);
+            successMessage = $"Successfully purchased {pack.Credits + pack.Bonus} credits.";
+            Navigation.NavigateTo("/customer/paymentsuccess");
+        }
+        catch (Exception ex)
+        {
+            errorMessage = ex.Message;
+        }
+        finally
+        {
+            isLoading = false;
+        }
     }
 
     [Inject] private NavigationManager Navigation { get; set; } = default!;
