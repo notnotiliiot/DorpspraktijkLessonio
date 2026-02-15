@@ -1,5 +1,6 @@
 ﻿@page "/trainer/lessonmanagement"
 @using Dorpspraktijk.Lessonio.WebUI.Components.UI
+@inject Application.Services.Lessons.ILessonService LessonService
 
 <TrainerLayout>
 
@@ -66,12 +67,38 @@
 
     [Inject] private NavigationManager Navigation { get; set; } = default!;
 
-    private List<LessonManagementVm> Lessons = new()
+    private List<LessonManagementVm> Lessons = new();
+    private bool isLoading = true;
+    private string? errorMessage;
+
+    protected override async Task OnInitializedAsync()
     {
-        new(1,"Pilates Core",DateTime.Today,10,12,"Open"),
-        new(2,"Yoga Flow",DateTime.Today.AddDays(1),12,12,"Full"),
-        new(3,"HIIT Express",DateTime.Today.AddDays(2),5,12,"Open")
-    };
+        isLoading = true;
+        errorMessage = null;
+        try
+        {
+            // TODO: Replace with actual trainerId from authentication context
+            var trainerId = Guid.Empty;
+            var dtos = await LessonService.GetAllLessonsAsync();
+            Lessons = dtos.Where(dto => dto.TrainerId == trainerId)
+                .Select(dto => new LessonManagementVm(
+                    1, // Replace with actual int id if needed
+                    dto.Title,
+                    dto.StartTime.Date,
+                    0, // Registered, replace if available
+                    dto.MaxParticipants,
+                    dto.Status.ToString()
+                )).ToList();
+        }
+        catch (Exception ex)
+        {
+            errorMessage = ex.Message;
+        }
+        finally
+        {
+            isLoading = false;
+        }
+    }
 
     private void EditLesson(int id)
         => Navigation.NavigateTo($"/trainer/createeditlesson/{id}");
