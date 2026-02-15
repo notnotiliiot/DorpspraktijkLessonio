@@ -1,6 +1,8 @@
 ﻿@page "/customer/lessons/{Id:int}"
 @using Dorpspraktijk.Lessonio.WebUI.Components.UI
 @inject NavigationManager Navigation
+@inject Application.Services.Lessons.ILessonService LessonService
+@inject Application.Services.MembershipCards.IMembershipCardService MembershipCardService
 
 <CustomerLayout>
 
@@ -182,35 +184,50 @@
     [Parameter]
     public int Id { get; set; }
 
-    // --- Mock Data (UI phase only) ---
+    // --- Real Data ---
+    private Application.Dtos.LessonDto? lessonDto;
+    private int? currentBalance;
+    private bool isLoading = true;
+    private string? errorMessage;
 
-    private string LessonTitle => "Pilates Core";
-    private string LessonDescription => "A focused core workout to improve strength and posture.";
-    private string LessonStatus => "Open";
-    private string TrainerName => "Emma Johnson";
+    protected override async Task OnInitializedAsync()
+    {
+        isLoading = true;
+        errorMessage = null;
+        try
+        {
+            lessonDto = await LessonService.GetLessonByIdAsync(new Guid(Id));
+            // TODO: Replace with actual clientId from authentication context
+            var clientId = Guid.Empty;
+            var cards = await MembershipCardService.GetMembershipCardsByClientAsync(clientId);
+            currentBalance = cards?.FirstOrDefault()?.RemainingCredits;
+        }
+        catch (Exception ex)
+        {
+            errorMessage = ex.Message;
+        }
+        finally
+        {
+            isLoading = false;
+        }
+    }
 
-    private DateTime LessonDate => DateTime.Today.AddDays(5).AddHours(18);
+    private string LessonTitle => lessonDto?.Title ?? "";
+    private string LessonDescription => lessonDto?.Description ?? "";
+    private string LessonStatus => lessonDto?.Status.ToString() ?? "";
+    private string TrainerName => "Trainer"; // Replace with actual trainer name lookup if available
+    private DateTime LessonDate => lessonDto?.StartTime ?? DateTime.MinValue;
     private string LessonDateFormatted => LessonDate.ToString("dddd, MMMM d yyyy HH:mm");
-
-    private int Duration => 60;
-    private int PriceInCredits => 3;
-    private int MaxParticipants => 20;
-    private int RegistrationCount => 14;
-    private int CurrentBalance => 33;
-
-    private bool IsRegistered => false;
-
+    private int Duration => lessonDto != null ? (int)(lessonDto.EndTime - lessonDto.StartTime).TotalMinutes : 0;
+    private int PriceInCredits => lessonDto?.PriceInCredits ?? 0;
+    private int MaxParticipants => lessonDto?.MaxParticipants ?? 0;
+    private int RegistrationCount => 0; // Replace with actual registration count if available
+    private int CurrentBalance => currentBalance ?? 0;
+    private bool IsRegistered => false; // Replace with actual registration check if available
     private int SpotsLeft => MaxParticipants - RegistrationCount;
-
     private bool HasEnoughCredits => CurrentBalance >= PriceInCredits;
     private bool IsFull => SpotsLeft <= 0;
     private bool CanRegister => !IsRegistered && !IsFull && HasEnoughCredits;
-
-    private string ProgressPercentage =>
-        $"{(double)RegistrationCount / MaxParticipants * 100}%";
-
-    private string StatusBadgeClass =>
-        LessonStatus == "Open"
-            ? "bg-green-100 text-green-800"
-            : "bg-gray-100 text-gray-800";
+    private string ProgressPercentage => MaxParticipants > 0 ? $"{(double)RegistrationCount / MaxParticipants * 100}%" : "0%";
+    private string StatusBadgeClass => LessonStatus == "Open" ? "bg-green-100 text-green-800" : "bg-gray-100 text-gray-800";
 }
