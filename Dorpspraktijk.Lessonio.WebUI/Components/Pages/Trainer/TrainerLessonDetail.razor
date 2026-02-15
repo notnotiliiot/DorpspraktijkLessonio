@@ -1,5 +1,129 @@
 ﻿<h3>TrainerLessonDetail</h3>
 
-@code {
+@page "/trainer/lessons/{id:int}"
+@using Dorpspraktijk.Lessonio.WebUI.Components.UI
+@using Dorpspraktijk.Lessonio.WebUI.Components.ViewModels
+@layout Dorpspraktijk.Lessonio.WebUI.Components.Layout.TrainerLayout
 
+<PageHeader Title="@Lesson.Title" />
+
+<Card>
+    <CardContent>
+        <div class="grid md:grid-cols-2 gap-6 mb-6">
+            <div>
+                <h3 class="font-semibold text-gray-900 mb-2">Description</h3>
+                <p class="text-gray-600">@Lesson.Description</p>
+                <div class="mt-4 space-y-2 text-sm text-gray-600">
+                    <div><span class="font-medium text-gray-900">Date & Time:</span> @Lesson.Date.ToString("dddd, MMMM d, yyyy") at @Lesson.Time</div>
+                    <div><span class="font-medium text-gray-900">Duration:</span> @Lesson.Duration minutes</div>
+                    <div><span class="font-medium text-gray-900">Max Participants:</span> @Lesson.MaxParticipants</div>
+                    <div><span class="font-medium text-gray-900">Registered:</span> @Lesson.RegistrationCount</div>
+                    <div><span class="font-medium text-gray-900">Spots Left:</span> @Lesson.SpotsLeft</div>
+                </div>
+            </div>
+            <div>
+                <div class="mb-2 font-medium text-gray-900">Spots Left</div>
+                <div class="w-full bg-gray-200 rounded-full h-2 mb-2">
+                    <div class="bg-teal-600 h-2 rounded-full" style="width:@ProgressPercentage%">
+                    </div>
+                </div>
+                <Badge Class="@GetStatusBadgeClass(Lesson.Status)">@Lesson.Status</Badge>
+            </div>
+        </div>
+    </CardContent>
+</Card>
+
+<h3 class="text-lg font-semibold text-gray-800 mt-8 mb-3">Participants</h3>
+<Table>
+    <thead>
+        <tr class="bg-gray-100">
+            <th class="px-4 py-2 text-left">Name</th>
+            <th class="px-4 py-2 text-left">Email</th>
+            <th class="px-4 py-2 text-left">Status</th>
+            <th class="px-4 py-2"></th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var participant in Lesson.Participants)
+        {
+            <tr class="border-b">
+                <td class="px-4 py-2">@participant.Name</td>
+                <td class="px-4 py-2">@participant.Email</td>
+                <td class="px-4 py-2">
+                    <Badge Class="@GetParticipantStatusClass(participant.Status)">@participant.Status</Badge>
+                </td>
+                <td class="px-4 py-2">
+                    @if (participant.Status == "Registered")
+                    {
+                        <Button Variant="ButtonVariant.Primary" Class="mr-2" OnClick="@(() => MarkAttended(participant.Id))">Mark Attended</Button>
+                        <Button Variant="ButtonVariant.Secondary" OnClick="@(() => MarkNoShow(participant.Id))">Mark No-show</Button>
+                    }
+                </td>
+            </tr>
+        }
+    </tbody>
+</Table>
+
+@code {
+    [Parameter] public int id { get; set; }
+
+    private TrainerLessonVm Lesson = new(
+        1,
+        "Pilates Core",
+        "Core strength and flexibility",
+        DateTime.Today.AddDays(2),
+        "18:00",
+        60,
+        20,
+        15,
+        "open",
+        new List<TrainerParticipantVm>
+        {
+            new(1,"Alice Smith","alice@example.com","Registered"),
+            new(2,"Bob Jones","bob@example.com","Registered"),
+            new(3,"Carol White","carol@example.com","Attended"),
+            new(4,"David Black","david@example.com","No-show")
+        }
+    );
+
+    private string GetStatusBadgeClass(string status) =>
+        status switch
+        {
+            "open" => "bg-green-100 text-green-800",
+            "full" => "bg-yellow-100 text-yellow-800",
+            "closed" => "bg-gray-100 text-gray-800",
+            _ => "bg-gray-100 text-gray-800"
+        };
+
+    private string GetParticipantStatusClass(string status) =>
+        status switch
+        {
+            "Registered" => "bg-blue-100 text-blue-800",
+            "Attended" => "bg-green-100 text-green-800",
+            "No-show" => "bg-red-100 text-red-800",
+            _ => "bg-gray-100 text-gray-800"
+        };
+
+    private string ProgressPercentage =>
+        Lesson.MaxParticipants == 0 ? "0%" : $"{Lesson.RegistrationCount * 100 / Lesson.MaxParticipants}%";
+
+    private void MarkAttended(int participantId)
+    {
+        var participant = Lesson.Participants.FirstOrDefault(p => p.Id == participantId);
+        if (participant is not null)
+        {
+            Lesson.Participants.Remove(participant);
+            Lesson.Participants.Add(participant with { Status = "Attended" });
+        }
+    }
+
+    private void MarkNoShow(int participantId)
+    {
+        var participant = Lesson.Participants.FirstOrDefault(p => p.Id == participantId);
+        if (participant is not null)
+        {
+            Lesson.Participants.Remove(participant);
+            Lesson.Participants.Add(participant with { Status = "No-show" });
+        }
+    }
 }

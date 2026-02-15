@@ -1,7 +1,12 @@
 ﻿@inherits LayoutComponentBase
 
 <div class="flex min-h-screen bg-gray-50">
-    <TrainerSidebar />
+    <aside class="hidden md:flex flex-col w-60 min-h-screen bg-gray-50 border-r border-gray-200 py-6 px-4">
+        <nav class="flex flex-col gap-2">
+            <NavLink href="/trainer/dashboard" class="px-3 py-2 rounded font-medium" activeClass="bg-indigo-100 text-indigo-700">Dashboard</NavLink>
+            <NavLink href="/trainer/lessons" class="px-3 py-2 rounded font-medium" activeClass="bg-indigo-100 text-indigo-700">My Lessons</NavLink>
+        </nav>
+    </aside>
     <div class="flex-1 flex flex-col">
         <TopNav />
         <ContentContainer>

@@ -1,5 +1,97 @@
-﻿<h3>LessonManagement</h3>
+﻿@page "/trainer/lessonmanagement"
+@using Dorpspraktijk.Lessonio.WebUI.Components.UI
+
+<TrainerLayout>
+
+<div class="max-w-6xl mx-auto px-4 py-8">
+
+    <div class="flex justify-between items-center mb-6">
+        <h1 class="text-3xl font-bold">Lesson Management</h1>
+
+        <Button Variant="ButtonVariant.Primary"
+                OnClick="@(() => Navigation.NavigateTo("/trainer/createeditlesson"))">
+            + New Lesson
+        </Button>
+    </div>
+
+    <Card>
+        <CardContent Class="pt-6">
+
+            <Table>
+                <thead>
+                    <tr class="border-b text-left">
+                        <th class="py-2">Title</th>
+                        <th>Date</th>
+                        <th>Participants</th>
+                        <th>Status</th>
+                        <th class="text-right">Actions</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @foreach (var lesson in Lessons)
+                    {
+                        <tr class="border-b">
+                            <td class="py-3">@lesson.Title</td>
+                            <td>@lesson.Date.ToShortDateString()</td>
+                            <td>@lesson.Registered/@lesson.MaxParticipants</td>
+                            <td>
+                                <Badge Variant="@GetStatusVariant(lesson.Status)">
+                                    @lesson.Status
+                                </Badge>
+                            </td>
+                            <td class="text-right space-x-2">
+                                <Button Variant="ButtonVariant.Secondary"
+                                        OnClick="@(() => EditLesson(lesson.Id))">
+                                    Edit
+                                </Button>
+
+                                <Button Variant="ButtonVariant.Secondary"
+                                        OnClick="@(() => GoToAttendance(lesson.Id))">
+                                    Attendance
+                                </Button>
+                            </td>
+                        </tr>
+                    }
+                </tbody>
+            </Table>
+
+        </CardContent>
+    </Card>
+
+</div>
+
+</TrainerLayout>
 
 @code {
 
+    [Inject] private NavigationManager Navigation { get; set; } = default!;
+
+    private List<LessonManagementVm> Lessons = new()
+    {
+        new(1,"Pilates Core",DateTime.Today,10,12,"Open"),
+        new(2,"Yoga Flow",DateTime.Today.AddDays(1),12,12,"Full"),
+        new(3,"HIIT Express",DateTime.Today.AddDays(2),5,12,"Open")
+    };
+
+    private void EditLesson(int id)
+        => Navigation.NavigateTo($"/trainer/createeditlesson/{id}");
+
+    private void GoToAttendance(int id)
+        => Navigation.NavigateTo($"/trainer/attendancescreen/{id}");
+
+    private BadgeVariant GetStatusVariant(string status)
+        => status switch
+        {
+            "Full" => BadgeVariant.Warning,
+            "Open" => BadgeVariant.Success,
+            _ => BadgeVariant.Neutral
+        };
+
+    public record LessonManagementVm(
+        int Id,
+        string Title,
+        DateTime Date,
+        int Registered,
+        int MaxParticipants,
+        string Status);
 }

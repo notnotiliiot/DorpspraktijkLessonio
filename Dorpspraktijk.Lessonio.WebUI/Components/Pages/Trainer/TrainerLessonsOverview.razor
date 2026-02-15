@@ -1,0 +1,74 @@
+﻿@page "/trainer/lessons"
+@using Dorpspraktijk.Lessonio.WebUI.Components.UI
+@using Dorpspraktijk.Lessonio.WebUI.Components.ViewModels
+@layout Dorpspraktijk.Lessonio.WebUI.Components.Layout.TrainerLayout
+
+<PageHeader Title="My Lessons" />
+
+<Card Class="mb-6">
+    <CardContent Class="pt-6">
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+            <input class="border rounded px-3 py-2 w-full" placeholder="Search lessons..." @bind="SearchQuery" />
+            <select class="border rounded px-3 py-2 w-full" @bind="StatusFilter">
+                <option value="all">All Statuses</option>
+                <option value="open">Open</option>
+                <option value="full">Full</option>
+                <option value="closed">Closed</option>
+            </select>
+        </div>
+    </CardContent>
+</Card>
+
+<div class="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
+    @foreach (var lesson in FilteredLessons)
+    {
+        <Card Class="hover:shadow-lg transition-shadow">
+            <CardContent Class="pt-6">
+                <div class="flex justify-between items-start mb-3">
+                    <h3 class="text-lg font-semibold">@lesson.Title</h3>
+                    <Badge Class="@GetStatusBadgeClass(lesson.Status)">@lesson.Status</Badge>
+                </div>
+                <div class="space-y-2 mb-4 text-sm text-gray-600">
+                    <div>@lesson.Date.ToString("ddd, MMM d") at @lesson.Time</div>
+                    <div>@lesson.RegistrationCount / @lesson.MaxParticipants participants</div>
+                </div>
+                <Button Variant="ButtonVariant.Secondary"
+                        OnClick="@(() => Navigation.NavigateTo($"/trainer/lessons/{lesson.Id}"))">
+                    View Details
+                </Button>
+            </CardContent>
+        </Card>
+    }
+</div>
+
+@code {
+    [Inject] NavigationManager Navigation { get; set; } = default!;
+
+    private string SearchQuery { get; set; } = "";
+    private string StatusFilter { get; set; } = "all";
+
+    private List<TrainerLessonVm> Lessons = new()
+    {
+        new(1,"Pilates Core","Core strength and flexibility",DateTime.Today.AddDays(2),"18:00",60,20,15,"open",new()),
+        new(2,"Yoga Flow","Relax and stretch",DateTime.Today.AddDays(5),"19:30",45,15,12,"open",new()),
+        new(3,"HIIT Express","High intensity interval training",DateTime.Today.AddDays(1),"09:00",30,18,18,"full",new()),
+        new(4,"Strength Training","Build muscle",DateTime.Today.AddDays(7),"17:00",50,20,20,"closed",new())
+    };
+
+    private IEnumerable<TrainerLessonVm> FilteredLessons =>
+        Lessons
+            .Where(l =>
+                (string.IsNullOrWhiteSpace(SearchQuery) || l.Title.Contains(SearchQuery, StringComparison.OrdinalIgnoreCase))
+                && (StatusFilter == "all" || l.Status == StatusFilter)
+            )
+            .OrderBy(l => l.Date);
+
+    private string GetStatusBadgeClass(string status) =>
+        status switch
+        {
+            "open" => "bg-green-100 text-green-800",
+            "full" => "bg-yellow-100 text-yellow-800",
+            "closed" => "bg-gray-100 text-gray-800",
+            _ => "bg-gray-100 text-gray-800"
+        };
+}

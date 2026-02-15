@@ -1,5 +1,119 @@
-﻿<h3>AttendanceScreen</h3>
+﻿@page "/trainer/attendancescreen/{Id:int}"
+@using Dorpspraktijk.Lessonio.WebUI.Components.UI
+
+<TrainerLayout>
+
+<div class="max-w-6xl mx-auto px-4 py-8">
+
+    <h1 class="text-3xl font-bold mb-6">
+        Attendance – @Lesson?.Title
+    </h1>
+
+    @if (Lesson is null)
+    {
+        <Alert Variant="AlertVariant.Danger">
+            Lesson not found.
+        </Alert>
+    }
+    else
+    {
+        <Card>
+            <CardContent Class="pt-6">
+
+                <Table>
+                    <thead>
+                        <tr class="text-left border-b">
+                            <th class="py-2">Name</th>
+                            <th>Email</th>
+                            <th>Status</th>
+                            <th class="text-right">Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        @foreach (var p in Participants)
+                        {
+                            <tr class="border-b">
+                                <td class="py-3">@p.Name</td>
+                                <td>@p.Email</td>
+                                <td>
+                                    <Badge Variant="@GetStatusVariant(p.Status)">
+                                        @p.Status
+                                    </Badge>
+                                </td>
+                                <td class="text-right space-x-2">
+                                    <Button Variant="ButtonVariant.Primary"
+                                            @onclick="() => MarkAttended(p)">
+                                        Attended
+                                    </Button>
+
+                                    <Button Variant="ButtonVariant.Danger"
+                                            @onclick="() => MarkNoShow(p)">
+                                        No-show
+                                    </Button>
+                                </td>
+                            </tr>
+                        }
+                    </tbody>
+                </Table>
+
+            </CardContent>
+        </Card>
+    }
+
+</div>
+
+</TrainerLayout>
 
 @code {
 
+    [Parameter] public int Id { get; set; }
+
+    private TrainerLessonVm? Lesson;
+
+    private List<TrainerParticipantVm> Participants = new();
+
+    protected override void OnInitialized()
+    {
+        // Mock lesson
+        Lesson = new TrainerLessonVm(Id, "Pilates Core", DateTime.Today, "18:00");
+
+        Participants = new()
+        {
+            new(1,"Jan De Vries","jan@email.com","Registered"),
+            new(2,"Sophie Adams","sophie@email.com","Registered"),
+            new(3,"Tom Jacobs","tom@email.com","Registered")
+        };
+    }
+
+    private void MarkAttended(TrainerParticipantVm p)
+        => p.Status = "Attended";
+
+    private void MarkNoShow(TrainerParticipantVm p)
+        => p.Status = "No-show";
+
+    private BadgeVariant GetStatusVariant(string status)
+        => status switch
+        {
+            "Attended" => BadgeVariant.Success,
+            "No-show" => BadgeVariant.Danger,
+            _ => BadgeVariant.Info
+        };
+
+    public record TrainerLessonVm(int Id, string Title, DateTime Date, string Time);
+
+    public class TrainerParticipantVm
+    {
+        public int Id { get; init; }
+        public string Name { get; init; } = "";
+        public string Email { get; init; } = "";
+        public string Status { get; set; } = "Registered";
+
+        public TrainerParticipantVm(int id, string name, string email, string status)
+        {
+            Id = id;
+            Name = name;
+            Email = email;
+            Status = status;
+        }
+    }
 }

@@ -1,5 +1,100 @@
-﻿<h3>CreateEditLesson</h3>
+﻿@page "/trainer/createeditlesson"
+@page "/trainer/createeditlesson/{Id:int}"
+
+@using Dorpspraktijk.Lessonio.WebUI.Components.UI
+
+<TrainerLayout>
+
+<div class="max-w-4xl mx-auto px-4 py-8">
+
+    <h1 class="text-3xl font-bold mb-6">
+        @(Id == null ? "Create Lesson" : "Edit Lesson")
+    </h1>
+
+    <Card>
+        <CardContent Class="pt-6 space-y-6">
+
+            <FormField Label="Title">
+                <TextInput @bind-Value="Lesson.Title" @bind-Value:event="oninput" />
+            </FormField>
+
+            <FormField Label="Description">
+                <textarea class="w-full border rounded p-2"
+                          @bind="Lesson.Description" />
+            </FormField>
+
+            <div class="grid md:grid-cols-2 gap-6">
+
+                <FormField Label="Date">
+                    <input type="date" class="w-full border rounded p-2" @bind="Lesson.Date" />
+                </FormField>
+
+                <FormField Label="Time">
+                    <input type="time" class="w-full border rounded p-2" @bind="Lesson.Time" />
+                </FormField>
+
+                <FormField Label="Duration (minutes)">
+                    <input type="number" class="w-full border rounded p-2" @bind-value="Lesson.Duration" @bind-value:event="oninput" />
+                </FormField>
+
+                <FormField Label="Max Participants">
+                    <input type="number" class="w-full border rounded p-2" @bind-value="Lesson.MaxParticipants" @bind-value:event="oninput" />
+                </FormField>
+
+            </div>
+
+            <div class="flex justify-end space-x-3">
+
+
+                <Button Variant="ButtonVariant.Primary"
+                        @onclick="SaveLesson">
+                    Save Lesson
+                </Button>
+            </div>
+
+        </CardContent>
+    </Card>
+
+</div>
+
+</TrainerLayout>
 
 @code {
 
+    [Parameter] public int? Id { get; set; }
+
+    private LessonVm Lesson = new();
+
+    protected override void OnInitialized()
+    {
+        if (Id.HasValue)
+        {
+            Lesson = new LessonVm
+            {
+                Id = Id.Value,
+                Title = "Pilates Core",
+                Description = "Core strength training",
+                Date = DateTime.Today,
+                Time = new TimeOnly(18, 0),
+                Duration = 60,
+                MaxParticipants = 12
+            };
+        }
+    }
+
+    private void SaveLesson()
+    {
+        // UI phase only
+    }
+
+    private class LessonVm
+    {
+        public int Id { get; set; }
+        public string Title { get; set; } = "";
+        public string Description { get; set; } = "";
+        public DateTime Date { get; set; } = DateTime.Today;
+        public TimeOnly Time { get; set; } = new(18, 0);
+        public int Duration { get; set; }
+        public int MaxParticipants { get; set; }
+    }
 }
