@@ -15,6 +15,7 @@ public static class DependencyInjection
         services.AddScoped<IMembershipCardService, MembershipCardService>();
 
         services.AddScoped<IAuditService, AuditService>();
+        services.AddScoped<Application.Services.Auth.IAuthService, Application.Services.Auth.AuthService>();
         return services;
     }
 }
