@@ -418,8 +418,6 @@ wwwroot/_framework/
 *.sqlite3
 
 ## Environment files (contain secrets)
-appsettings.Development.json
-appsettings.Local.json
 *.env
 *.env.local
 
