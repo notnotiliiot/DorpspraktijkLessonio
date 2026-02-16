@@ -326,7 +326,20 @@ The current design allows for easy future additions:
    https://localhost:5001
    ```
 
-### Development Workflow
+
+### Running Tests
+
+To run all automated tests (unit, application, and infrastructure):
+
+```sh
+dotnet test
+```
+
+- This will build the solution and execute all xUnit tests in the `DorpspraktijkLessonio.Tests` project.
+- Make sure you have restored all NuGet packages and built the solution first.
+- You can also run tests from Visual Studio Test Explorer or Rider’s test runner.
+
+---
 
 For continuous Tailwind CSS compilation during development:
 
