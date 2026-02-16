@@ -405,10 +405,10 @@ FodyWeavers.xsd
 # Blazor WebAssembly compiled output
 wwwroot/service-worker-assets.js
 wwwroot/_framework/
-**/_Imports.razor
+
 
 # Blazor Server / WebAssembly
-**/Properties/launchSettings.json
+
 
 ## Database
 *.db
@@ -454,11 +454,6 @@ $RECYCLE.BIN/
 .idea/
 *.sln.iml
 
-## DevExpress (since you had DevExpress sources configured)
-# DevExpress temp files
-*.Designer.vb
-*.Designer.cs
-DXperience.v*
 
 ## User secrets
 secrets.json
