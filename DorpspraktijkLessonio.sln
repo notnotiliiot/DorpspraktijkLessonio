@@ -18,6 +18,8 @@ Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "Documentation", "Documentat
 EndProject
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Dorpspraktijk.Lessonio.WebUI", "Dorpspraktijk.Lessonio.WebUI\Dorpspraktijk.Lessonio.WebUI.csproj", "{0B008124-65B7-40B7-988A-A635A132E5D6}"
 EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "DorpspraktijkLessonio.Tests", "DorpspraktijkLessonio.Tests\DorpspraktijkLessonio.Tests.csproj", "{C231BCD0-2EE9-46A3-ACF9-E5279F9262FF}"
+EndProject
 Global
 	GlobalSection(SolutionConfigurationPlatforms) = preSolution
 		Debug|Any CPU = Debug|Any CPU
@@ -40,6 +42,10 @@ Global
 		{0B008124-65B7-40B7-988A-A635A132E5D6}.Debug|Any CPU.Build.0 = Debug|Any CPU
 		{0B008124-65B7-40B7-988A-A635A132E5D6}.Release|Any CPU.ActiveCfg = Release|Any CPU
 		{0B008124-65B7-40B7-988A-A635A132E5D6}.Release|Any CPU.Build.0 = Release|Any CPU
+		{C231BCD0-2EE9-46A3-ACF9-E5279F9262FF}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{C231BCD0-2EE9-46A3-ACF9-E5279F9262FF}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{C231BCD0-2EE9-46A3-ACF9-E5279F9262FF}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{C231BCD0-2EE9-46A3-ACF9-E5279F9262FF}.Release|Any CPU.Build.0 = Release|Any CPU
 	EndGlobalSection
 	GlobalSection(SolutionProperties) = preSolution
 		HideSolutionNode = FALSE
